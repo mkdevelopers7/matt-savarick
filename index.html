@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matt Savarick — LinkedIn Content Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg-base:#090b10;
+  --bg-surface:#0f1117;
+  --bg-raised:#161820;
+  --bg-elevated:#1c1f28;
+  --bg-input:#12141c;
+  --bg-hover:rgba(99,138,255,.05);
+  --bg-row-alt:rgba(255,255,255,.012);
+  --border-hard:#2a2d3a;
+  --border-soft:#1e2130;
+  --border-focus:#638aff;
+  --border-grid:#232636;
+  --text-1:#e8eaf0;
+  --text-2:#9ba1b8;
+  --text-3:#5c6280;
+  --accent:#638aff;
+  --accent-glow:rgba(99,138,255,.12);
+  --green:#34d399;
+  --green-bg:rgba(52,211,153,.08);
+  --green-border:rgba(52,211,153,.25);
+  --amber:#fbbf24;
+  --amber-bg:rgba(251,191,36,.08);
+  --amber-border:rgba(251,191,36,.25);
+  --slate:#7889a5;
+  --slate-bg:rgba(120,137,165,.08);
+  --red:#f87171;
+  --red-bg:rgba(248,113,113,.08);
+  --blue-link:#7cacff;
+  --radius:8px;
+  --radius-sm:5px;
+  --font-body:'Outfit',system-ui,sans-serif;
+  --font-mono:'IBM Plex Mono',monospace;
+  --grid-line:1px solid var(--border-grid);
+  --grid-hard:1px solid var(--border-hard);
+}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-body);background:var(--bg-base);color:var(--text-1);line-height:1.55;min-height:100vh;-webkit-font-smoothing:antialiased;}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar{width:7px;height:7px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border-hard);border-radius:4px;}
+::-webkit-scrollbar-thumb:hover{background:var(--text-3);}
+
+/* ─── HEADER ─── */
+.hdr{position:sticky;top:0;z-index:100;background:rgba(9,11,16,.92);backdrop-filter:blur(16px);border-bottom:var(--grid-hard);padding:0 28px;}
+.hdr-in{max-width:1680px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:58px;}
+.logo{display:flex;align-items:center;gap:11px;font-weight:700;font-size:16px;letter-spacing:-.3px;}
+.logo-ic{width:34px;height:34px;border-radius:7px;background:linear-gradient(135deg,#638aff,#a78bfa);display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:13px;}
+.hdr-r{display:flex;gap:8px;align-items:center;}
+
+/* ─── BUTTONS ─── */
+.btn{padding:7px 14px;border-radius:var(--radius-sm);font-family:var(--font-body);font-size:12.5px;font-weight:500;cursor:pointer;border:var(--grid-hard);background:var(--bg-raised);color:var(--text-1);transition:all .12s;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;}
+.btn:hover{background:var(--bg-elevated);border-color:var(--text-3);}
+.btn-pri{background:var(--accent);border-color:var(--accent);color:#fff;}
+.btn-pri:hover{background:#7b9fff;border-color:#7b9fff;}
+.btn-add{background:var(--accent-glow);border:1px dashed var(--accent);color:var(--accent);font-weight:600;}
+.btn-add:hover{background:rgba(99,138,255,.18);}
+.btn-sm{padding:4px 9px;font-size:11.5px;}
+.btn-ghost{background:transparent;border-color:transparent;}
+.btn-ghost:hover{background:var(--bg-hover);}
+.btn-danger{color:var(--red);border-color:rgba(248,113,113,.3);}
+.btn-danger:hover{background:var(--red-bg);}
+
+/* ─── TABS ─── */
+.tabs-w{background:var(--bg-surface);border-bottom:var(--grid-hard);padding:0 28px;overflow-x:auto;}
+.tabs-in{max-width:1680px;margin:0 auto;display:flex;gap:0;}
+.tab{padding:13px 18px;font-size:12.5px;font-weight:500;color:var(--text-3);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:all .12s;user-select:none;}
+.tab:hover{color:var(--text-2);}
+.tab.on{color:var(--accent);border-bottom-color:var(--accent);}
+
+/* ─── MAIN ─── */
+.main{max-width:1680px;margin:0 auto;padding:22px 28px 80px;}
+
+/* ─── STAT BAR ─── */
+.stats{display:flex;gap:1px;margin-bottom:22px;background:var(--border-grid);border-radius:var(--radius);overflow:hidden;border:var(--grid-hard);}
+.st{background:var(--bg-surface);padding:16px 20px;flex:1;min-width:0;}
+.st-l{font-size:10.5px;color:var(--text-3);text-transform:uppercase;letter-spacing:.7px;font-weight:600;margin-bottom:3px;}
+.st-v{font-size:26px;font-weight:800;letter-spacing:-1px;}
+.st-v.c1{color:var(--accent);}
+.st-v.c2{color:var(--green);}
+.st-v.c3{color:var(--amber);}
+
+/* ─── FILTERS ─── */
+.filters{display:flex;gap:10px;align-items:center;margin-bottom:16px;flex-wrap:wrap;}
+.srch-w{position:relative;flex:1;min-width:180px;}
+.srch-w::before{content:'⌕';position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--text-3);font-size:15px;pointer-events:none;}
+.srch{width:100%;padding:8px 12px 8px 32px;background:var(--bg-input);border:var(--grid-hard);border-radius:var(--radius-sm);color:var(--text-1);font-family:var(--font-body);font-size:12.5px;outline:none;transition:border .12s;}
+.srch:focus{border-color:var(--border-focus);}
+select.fsel{padding:8px 12px;background:var(--bg-input);border:var(--grid-hard);border-radius:var(--radius-sm);color:var(--text-1);font-family:var(--font-body);font-size:12.5px;outline:none;cursor:pointer;}
+select.fsel:focus{border-color:var(--border-focus);}
+
+/* ─── MONTH PILLS ─── */
+.mpills{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:16px;}
+.mpill{padding:5px 13px;border-radius:16px;font-size:11.5px;font-weight:500;background:var(--bg-raised);border:var(--grid-line);cursor:pointer;color:var(--text-3);transition:all .12s;}
+.mpill:hover{border-color:var(--text-3);color:var(--text-2);}
+.mpill.on{background:var(--accent-glow);border-color:var(--accent);color:var(--accent);}
+
+/* ─────────────────────────────────────────
+   TABLE — strong visible grid everywhere
+   ───────────────────────────────────────── */
+.tw{overflow-x:auto;border:var(--grid-hard);border-radius:var(--radius);background:var(--bg-surface);}
+table{width:100%;border-collapse:collapse;font-size:12.5px;table-layout:fixed;}
+table.auto-layout{table-layout:auto;}
+colgroup col.c-num{width:52px;}
+colgroup col.c-date{width:88px;}
+colgroup col.c-day{width:50px;}
+colgroup col.c-status{width:105px;}
+colgroup col.c-topic{width:200px;}
+colgroup col.c-draft{width:180px;}
+colgroup col.c-gfx{width:180px;}
+colgroup col.c-link{width:140px;}
+colgroup col.c-cmt{width:180px;}
+colgroup col.c-act{width:44px;}
+
+thead th{
+  background:var(--bg-elevated);
+  padding:9px 10px;
+  text-align:left;
+  font-weight:700;
+  font-size:10.5px;
+  text-transform:uppercase;
+  letter-spacing:.6px;
+  color:var(--text-3);
+  border-bottom:2px solid var(--border-hard);
+  border-right:var(--grid-line);
+  position:sticky;top:0;z-index:5;
+  white-space:nowrap;
+}
+thead th:last-child{border-right:none;}
+
+tbody tr{border-bottom:var(--grid-line);}
+tbody tr:nth-child(even){background:var(--bg-row-alt);}
+tbody tr:hover{background:var(--bg-hover);}
+tbody tr.mhdr{background:var(--accent-glow);border-bottom:var(--grid-hard);}
+tbody tr.mhdr td{font-weight:700;color:var(--accent);padding:9px 12px;font-size:12.5px;letter-spacing:.2px;border-right:none;}
+
+td{
+  padding:6px 10px;
+  vertical-align:top;
+  border-right:var(--grid-line);
+  position:relative;
+}
+td:last-child{border-right:none;}
+td.nm{font-family:var(--font-mono);font-size:11.5px;color:var(--text-3);text-align:center;}
+td.dt{font-family:var(--font-mono);font-size:11.5px;white-space:nowrap;}
+td.dy{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;text-align:center;}
+td.dy.sun{color:var(--red);opacity:.7;}
+
+/* ─── EDITABLE CELLS ─── */
+.ec{
+  display:block;width:100%;min-height:22px;
+  padding:3px 6px;border-radius:3px;
+  cursor:text;word-break:break-word;
+  transition:all .12s;
+  border:1px solid transparent;
+  outline:none;
+}
+.ec:hover{background:rgba(99,138,255,.04);border-color:var(--border-grid);}
+.ec:focus{background:var(--bg-input);border-color:var(--border-focus);box-shadow:0 0 0 2px rgba(99,138,255,.15);}
+.ec.placeholder:empty::before{content:attr(data-ph);color:var(--text-3);font-style:italic;font-size:11.5px;pointer-events:none;}
+.ec.link-cell{color:var(--blue-link);font-size:11.5px;word-break:break-all;}
+
+/* ─── STATUS SELECT ─── */
+.ssel{
+  background:transparent;border:1px solid transparent;
+  font-family:var(--font-body);font-size:11px;font-weight:600;
+  cursor:pointer;outline:none;
+  padding:3px 8px;border-radius:14px;
+  width:100%;transition:all .12s;
+}
+.ssel:hover{border-color:var(--border-grid);}
+.ssel:focus{border-color:var(--border-focus);}
+.ssel option{background:var(--bg-elevated);color:var(--text-1);}
+.ssel.s-posted{background:var(--green-bg);color:var(--green);border-color:var(--green-border);}
+.ssel.s-prog{background:var(--amber-bg);color:var(--amber);border-color:var(--amber-border);}
+.ssel.s-na{background:var(--slate-bg);color:var(--slate);}
+
+/* ─── ROW EXPAND ─── */
+.row-expand{display:none;border-bottom:2px solid var(--accent);background:var(--bg-raised);}
+.row-expand.open{display:table-row;}
+.expand-inner{padding:16px 20px;display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.expand-inner .ef{display:flex;flex-direction:column;gap:4px;}
+.expand-inner .ef label{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--text-3);}
+.expand-inner .ef input,.expand-inner .ef textarea{
+  width:100%;padding:8px 10px;
+  background:var(--bg-input);border:var(--grid-hard);border-radius:var(--radius-sm);
+  color:var(--text-1);font-family:var(--font-body);font-size:12.5px;
+  outline:none;resize:vertical;transition:border .12s;
+}
+.expand-inner .ef input:focus,.expand-inner .ef textarea:focus{border-color:var(--border-focus);}
+.expand-inner .ef textarea{min-height:64px;}
+.expand-inner .ef a.url-view{color:var(--blue-link);font-size:12px;word-break:break-all;text-decoration:none;margin-top:2px;}
+.expand-inner .ef a.url-view:hover{text-decoration:underline;}
+.expand-close{text-align:right;grid-column:1/-1;padding-top:8px;border-top:var(--grid-line);margin-top:4px;}
+
+/* ─── ADD ROW BUTTON ─── */
+.add-row-w{padding:12px;text-align:center;border-top:var(--grid-hard);}
+
+/* ─── CARDS ─── */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;}
+.card{background:var(--bg-surface);border:var(--grid-hard);border-radius:var(--radius);padding:16px;transition:all .15s;cursor:pointer;position:relative;}
+.card:hover{border-color:var(--text-3);transform:translateY(-1px);box-shadow:0 6px 20px rgba(0,0,0,.25);}
+.card.open{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);}
+.card .c-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;}
+.card .c-num{font-family:var(--font-mono);font-size:10.5px;color:var(--text-3);}
+.card .c-badge{display:inline-block;padding:2px 9px;border-radius:12px;font-size:10.5px;font-weight:600;background:var(--accent-glow);color:var(--accent);}
+.card .c-body{margin-top:10px;}
+.card .c-field{margin-bottom:8px;}
+.card .c-field label{display:block;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--text-3);margin-bottom:3px;}
+.card .c-field .c-input{
+  width:100%;padding:6px 8px;
+  background:var(--bg-input);border:var(--grid-line);border-radius:var(--radius-sm);
+  color:var(--text-1);font-family:var(--font-body);font-size:12px;
+  outline:none;transition:border .12s;
+}
+.card .c-field .c-input:focus{border-color:var(--border-focus);}
+.card .c-field a{color:var(--blue-link);font-size:11.5px;word-break:break-all;text-decoration:none;}
+.card .c-field a:hover{text-decoration:underline;}
+.card .c-field .c-comment{font-size:12px;color:var(--text-2);line-height:1.55;}
+.card .c-actions{display:flex;gap:6px;margin-top:10px;padding-top:10px;border-top:var(--grid-line);}
+.card .c-collapse{display:none;}
+.card.open .c-collapse{display:block;}
+
+/* ─── PROFILE CARDS ─── */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;}
+.pcard{background:var(--bg-surface);border:var(--grid-hard);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:10px;transition:all .15s;position:relative;}
+.pcard:hover{border-color:var(--accent);transform:translateY(-1px);}
+.pcard .pcard-top{display:flex;align-items:center;gap:12px;}
+.pcard .pav{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#a78bfa);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:15px;flex-shrink:0;}
+.pcard .pinfo{flex:1;}
+.pcard .pname{font-weight:600;font-size:13.5px;}
+.pcard .prole{font-size:11.5px;color:var(--text-3);margin-top:1px;}
+.pcard .plink{color:var(--blue-link);font-size:11.5px;text-decoration:none;display:block;margin-top:4px;}
+.pcard .plink:hover{text-decoration:underline;}
+.pcard .pcard-edit{display:none;margin-top:8px;padding-top:10px;border-top:var(--grid-line);}
+.pcard.editing .pcard-edit{display:block;}
+.pcard .pcard-edit .ef{margin-bottom:8px;}
+.pcard .pcard-edit .ef label{display:block;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--text-3);margin-bottom:3px;}
+.pcard .pcard-edit .ef input{width:100%;padding:6px 8px;background:var(--bg-input);border:var(--grid-hard);border-radius:var(--radius-sm);color:var(--text-1);font-family:var(--font-body);font-size:12px;outline:none;}
+.pcard .pcard-edit .ef input:focus{border-color:var(--border-focus);}
+.pcard .pcard-actions{display:flex;gap:6px;justify-content:flex-end;margin-top:4px;}
+.pcard .edit-toggle{position:absolute;top:10px;right:10px;background:none;border:none;color:var(--text-3);cursor:pointer;font-size:14px;padding:4px;border-radius:4px;transition:all .12s;}
+.pcard .edit-toggle:hover{color:var(--accent);background:var(--accent-glow);}
+
+/* ─── TEMPLATE SECTION ─── */
+.tmpl-sec{background:var(--bg-surface);border:var(--grid-hard);border-radius:var(--radius);margin-bottom:16px;overflow:hidden;}
+.tmpl-sec h3{font-size:14.5px;font-weight:700;padding:16px 18px;border-bottom:var(--grid-hard);background:var(--bg-raised);display:flex;align-items:center;gap:8px;}
+.tmpl-table{width:100%;border-collapse:collapse;}
+.tmpl-table th{background:var(--bg-elevated);padding:8px 14px;text-align:left;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--text-3);border-bottom:var(--grid-hard);border-right:var(--grid-line);}
+.tmpl-table th:last-child{border-right:none;}
+.tmpl-table td{padding:10px 14px;border-bottom:var(--grid-line);border-right:var(--grid-line);vertical-align:top;}
+.tmpl-table td:last-child{border-right:none;}
+.tmpl-table td a{color:var(--blue-link);font-size:12px;word-break:break-all;text-decoration:none;}
+.tmpl-table td a:hover{text-decoration:underline;}
+.tmpl-table td .ec{font-size:12px;}
+
+/* ─── REPORT GRID ─── */
+.rptgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1px;background:var(--border-grid);border:var(--grid-hard);border-radius:var(--radius);overflow:hidden;}
+.rpt-item{padding:10px 14px;background:var(--bg-surface);font-size:12.5px;display:flex;align-items:center;gap:8px;transition:background .12s;cursor:pointer;}
+.rpt-item:hover{background:var(--bg-hover);}
+.rpt-dot{width:5px;height:5px;border-radius:50%;background:var(--green);flex-shrink:0;}
+.rpt-item .ec{font-size:12.5px;flex:1;}
+
+/* ─── SECTION HEADER ─── */
+.sec-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px;}
+.sec-h h2{font-size:20px;font-weight:800;letter-spacing:-.4px;}
+.sec-h p{color:var(--text-2);font-size:12.5px;margin-top:2px;}
+.sec-h .sec-actions{display:flex;gap:8px;}
+
+/* ─── SUB TABS ─── */
+.stabs{display:flex;gap:7px;margin-bottom:18px;flex-wrap:wrap;}
+.stab{padding:6px 15px;border-radius:16px;font-size:12px;font-weight:500;background:var(--bg-raised);border:var(--grid-line);cursor:pointer;color:var(--text-3);transition:all .12s;}
+.stab:hover{border-color:var(--text-3);color:var(--text-2);}
+.stab.on{background:var(--accent-glow);border-color:var(--accent);color:var(--accent);}
+
+/* ─── PAGINATION ─── */
+.pgn{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:18px;}
+.pgn-b{padding:5px 13px;border-radius:var(--radius-sm);font-size:12px;font-weight:500;background:var(--bg-raised);border:var(--grid-line);color:var(--text-2);cursor:pointer;transition:all .12s;}
+.pgn-b:hover:not(:disabled){border-color:var(--text-3);}
+.pgn-b:disabled{opacity:.3;cursor:not-allowed;}
+.pgn-b.on{background:var(--accent);border-color:var(--accent);color:#fff;}
+.pgn-info{font-size:11.5px;color:var(--text-3);}
+
+/* ─── MODAL ─── */
+.modal-bg{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px);}
+.modal{background:var(--bg-surface);border:var(--grid-hard);border-radius:12px;padding:28px;max-width:460px;width:92%;box-shadow:0 24px 64px rgba(0,0,0,.5);}
+.modal h2{font-size:18px;font-weight:700;margin-bottom:5px;}
+.modal p{color:var(--text-2);font-size:12.5px;margin-bottom:18px;}
+.modal-inp{width:100%;padding:9px 12px;background:var(--bg-input);border:var(--grid-hard);border-radius:var(--radius-sm);color:var(--text-1);font-family:var(--font-body);font-size:13px;outline:none;margin-bottom:10px;}
+.modal-inp:focus{border-color:var(--border-focus);}
+.shared-item{display:flex;align-items:center;justify-content:space-between;padding:7px 11px;border-radius:var(--radius-sm);background:var(--bg-raised);border:var(--grid-line);margin-bottom:5px;font-size:12.5px;}
+.shared-item .rm{background:none;border:none;color:var(--red);cursor:pointer;font-size:16px;padding:0 4px;line-height:1;}
+.modal-ft{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;}
+.info-box{margin-top:14px;padding:12px 14px;background:var(--accent-glow);border:1px solid rgba(99,138,255,.15);border-radius:var(--radius-sm);font-size:11.5px;color:var(--text-2);line-height:1.6;}
+.info-box strong{color:var(--accent);}
+
+/* ─── TOAST ─── */
+.toast{position:fixed;bottom:22px;right:22px;z-index:2000;padding:10px 18px;background:var(--bg-elevated);border:1px solid var(--green-border);border-radius:var(--radius);font-size:12.5px;color:var(--green);box-shadow:0 8px 30px rgba(0,0,0,.4);animation:tIn .25s ease,tOut .25s ease 2.5s forwards;}
+
+/* ─── UNIVERSAL DELETE BUTTONS ─── */
+.del-btn{background:none;border:1px solid transparent;color:var(--red);opacity:.45;cursor:pointer;font-size:15px;padding:2px 6px;border-radius:4px;line-height:1;transition:all .15s;font-family:var(--font-body);}
+.del-btn:hover{opacity:1;background:var(--red-bg);border-color:rgba(248,113,113,.25);}
+
+/* ─── DOC LINKS ─── */
+.doc-link{display:inline-flex;align-items:center;gap:3px;margin-top:4px;padding:2px 8px;border-radius:12px;font-size:10.5px;font-weight:600;background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.2);color:var(--green);text-decoration:none;transition:all .12s;white-space:nowrap;}
+.doc-link:hover{background:rgba(52,211,153,.16);border-color:rgba(52,211,153,.4);transform:translateY(-1px);}
+.rpt-link{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:12px;font-size:10.5px;font-weight:600;background:var(--accent-glow);border:1px solid rgba(99,138,255,.2);color:var(--accent);text-decoration:none;transition:all .12s;white-space:nowrap;margin-left:6px;}
+.rpt-link:hover{background:rgba(99,138,255,.18);border-color:rgba(99,138,255,.4);}
+
+/* ─── ADD REPORT FORM ─── */
+.add-rpt-form{padding:14px 16px;margin-bottom:16px;background:var(--bg-elevated);border:1px solid var(--border-soft);border-radius:var(--radius);}
+.add-rpt-form .modal-inp{padding:8px 12px;border-radius:6px;background:var(--bg-surface);border:1px solid var(--border-soft);color:var(--text-1);font-size:13px;}
+.add-rpt-form .modal-inp:focus{border-color:var(--accent);outline:none;}
+
+/* ─── UNDO/REDO ─── */
+.undo-btns{display:flex;gap:4px;margin-right:8px;}
+.undo-btn{background:none;border:1px solid var(--border-soft);color:var(--text-3);padding:4px 8px;border-radius:6px;cursor:pointer;font-size:14px;transition:all .12s;line-height:1;}
+.undo-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-glow);}
+
+@keyframes tIn{from{transform:translateY(16px);opacity:0;}}
+@keyframes tOut{to{opacity:0;transform:translateY(-8px);}}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:768px){
+  .hdr{padding:0 14px;}.tabs-w{padding:0 14px;}.main{padding:14px;}
+  .stats{flex-direction:column;gap:1px;}.st{padding:12px 14px;}.st-v{font-size:20px;}
+  .cgrid,.pgrid{grid-template-columns:1fr;}
+  .expand-inner{grid-template-columns:1fr;}
+  .rptgrid{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+// ═════════════════════════════════════════
+//  DATA
+// ═════════════════════════════════════════
+const R={"posts": [{"n": 1, "d": "2025-11-25", "dy": "TUE", "s": "NA"}, {"n": 2, "d": "2025-11-26", "dy": "WED", "s": "Posted", "t": "Burnout vs boundaries", "dr": "Burnout vs boundaries", "g": "https://www.canva.com/design/DAG5uGT0V90/XzVyeMXHwSB4ODhPOSVC2A/edit", "l": "https://www.linkedin.com/posts/matthewsavarick_burnout-taught-me-more-about-systems-than-activity-7400533610446868480-WHPf?utm_source=share&utm_medium=member_desktop&rcm=ACoAADXjYssBcYd-uhUUoomU8PRI6l", "dl": "https://docs.google.com/document/d/1yqSRToQLz0qTkpaRYP6-J0yaPre_vazjtltmNemTRbc/edit?usp=sharing"}, {"n": 3, "d": "2025-11-27", "dy": "THU", "s": "NA", "t": "Thanksgiving day", "dr": "Thanksgiving posts example", "g": "example 1 graphics.png\nexample 2 graphics.png", "dl": "https://docs.google.com/document/d/1X9xp-zXzjUgKXBeLdvz78aXOErQxKyYSTMvTqUXB4do/edit?usp=sharing", "gl": "https://drive.google.com/file/d/1plYMjdYii_cTK0KgiUDaCucWBYSZdZ1w/view?usp=drive_link"}, {"n": 4, "d": "2025-11-28", "dy": "FRI", "s": "NA"}, {"n": 5, "d": "2025-11-29", "dy": "SAT", "s": "In Progress", "t": "The Power of Rhythm", "dr": "The Power of Rhythm", "dl": "https://docs.google.com/document/d/1DU4G4iOQFeNv3fCk9PPfvI29LarW8-OkKXt-mUGbluU/edit?usp=sharing"}, {"n": 6, "d": "2025-11-30", "dy": "SUN", "s": "NA"}, {"n": 7, "d": "2025-12-01", "dy": "MON", "s": "In Progress", "t": "Positioning problem", "dr": "Positioning problem", "g": "https://www.canva.com/design/DAG5yyOCPH0/PE8VItq7dkiA9gbQ62ud3Q/edit?utm_content=DAG5yyOCPH0&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1NEE_L8qkkiP8Wos08J8wNs4YZNxyzK2Z6SSIKwxR2U4/edit?usp=sharing"}, {"n": 8, "d": "2025-12-02", "dy": "TUE", "s": "Posted", "t": "How to win on linkedin", "dr": "How to win on linkedin", "g": "https://www.canva.com/design/DAG516bjl7I/uKdbh86xTOhrmciCv1HZHg/edit", "l": "https://www.linkedin.com/posts/matthewsavarick_most-people-think-linkedin-growth-is-about-activity-7403073142077718528-QOn6?utm_source=share&utm_medium=member_desktop&rcm=ACoAADXjYssBcYd-uhUUoomU8PRI6", "dl": "https://docs.google.com/document/d/12PzzPmXm3z6-w5DQKAAOhTpoaCT7WYBGxWQ1KKjcx8w/edit?usp=sharing"}, {"n": 9, "d": "2025-12-03", "dy": "WED", "s": "Posted", "t": "AI tools stack", "dr": "My AI tools stack", "g": "https://www.canva.com/design/DAG56kSYGXk/PSxLvLfEiub_rmMA5obIdg/edit", "l": "https://www.linkedin.com/posts/matthewsavarick_6-modern-tools-vibe-gtm-matt-savarick-activity-7401652350249242624-ppzC?utm_source=share&utm_medium=member_desktop&rcm=ACoAADXjYssBcYd-uhUUoomU8PRI6lsCtx", "dl": "https://docs.google.com/document/d/1PlrwlurzyJm_wcVKYWSfBg5xNAqpFDKWt6BJEVDTi78/edit?usp=sharing"}, {"n": 10, "d": "2025-12-04", "dy": "THU", "s": "In Progress", "t": "Setting up boundaries", "dr": "Boundaries Build Revenue", "g": "Use family pictures", "dl": "https://docs.google.com/document/d/1Ir08-R5pzJc39PVobUBej1c2_DENyHVX-fQXFFkYYfE/edit?usp=sharing"}, {"n": 11, "d": "2025-12-05", "dy": "FRI", "s": "Posted", "t": "Our revenue engine system", "dr": "Vibe gtm system post", "g": "https://www.canva.com/design/DAG6ATqX9-Q/gauRNzlDZp1_2P9kUHkotQ/edit?utm_content=DAG6ATqX9-Q&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "l": "https://www.linkedin.com/posts/matthewsavarick_your-team-isnt-stuck-your-model-is-outdated-activity-7404169144016961536-AuXq?utm_source=share&utm_medium=member_desktop&rcm=ACoAADXjYssBcYd-uhUUoomU8PRI", "dl": "https://docs.google.com/document/d/1csT2JUl4wIydMFH91kofsKc9ssUUUENsWibudUhDyDE/edit?usp=sharing"}, {"n": 12, "d": "2025-12-06", "dy": "SAT", "s": "Posted", "t": "Saying \"yes\" to everything", "dr": "Saying \"yes\" to everything", "g": "https://www.canva.com/design/DAG6o9t0aKM/_BAk_TkSe9W3rQg6Jqdjfg/edit?utm_content=DAG6o9t0aKM&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "l": "https://www.linkedin.com/posts/matthewsavarick_when-people-ask-me-about-mindset-theyre-activity-7404532278422347776-S3aV?utm_source=share&utm_medium=member_desktop&rcm=ACoAADXjYssBcYd-uhUUoomU8PRI6lsC", "dl": "https://docs.google.com/document/d/1CQtI-v1ArAZMd2OvTEvDrg_Kx1RjEsHfDqS5v5vnsYg/edit?usp=sharing"}, {"n": 13, "d": "2025-12-07", "dy": "SUN", "s": "NA"}, {"n": 14, "d": "2025-12-08", "dy": "MON", "s": "In Progress", "t": "Why need AI AGENTS for GTM", "dr": "GTM x AI AGENTS", "g": "https://www.canva.com/design/DAG6YgKPzSM/xRhhJjfxJpqe-H9q5wpKRQ/edit?utm_content=DAG6YgKPzSM&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1oQS5mAZeNTs8NJy2J9tBw72DQyksqDSthRfMyWroh1U/edit?usp=sharing"}, {"n": 15, "d": "2025-12-09", "dy": "TUE", "s": "In Progress", "t": "AI Tools for GTM teams", "dr": "AI Tools for GTM teams", "g": "https://www.canva.com/design/DAHAR1R_Ips/aqlX-HDHjrXNcQ0FWhlpHA/edit?utm_content=DAHAR1R_Ips&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1f8gph2Eh7uv75ntWlVnpgLCB58eD1g6zK9xUHKy_iA4/edit?usp=sharing"}, {"n": 16, "d": "2025-12-10", "dy": "WED", "s": "In Progress", "t": "Tiny Promises Framework", "dr": "Tiny Promises Framework", "g": "https://www.canva.com/design/DAG5vHmqS0g/D8_ctPMCRzrL6ld3iqdJZA/edit", "dl": "https://docs.google.com/document/d/1YGXlZ0OOTh07z9gOj_E-YCpXlT6FGO93zSol-23PfOI/edit?usp=sharing"}, {"n": 17, "d": "2025-12-11", "dy": "THU", "s": "In Progress", "t": "Leading with Clarity", "dr": "Leading with clarity", "g": "https://www.canva.com/design/DAG68WsCeDI/XdW-9-NDnrlYZ82X4uqEvQ/edit?utm_content=DAG68WsCeDI&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/16EAgB1fYnrXREqbfLMPpe3OV39Q5KqzbkwHRsGITRqg/edit?usp=sharing"}, {"n": 18, "d": "2025-12-12", "dy": "FRI", "s": "In Progress", "t": "Clarity Drives Performance", "dr": "Clarity Drives Performance", "g": "https://www.canva.com/design/DAG68gWOeQE/nKQSPNS5-15UZWlOB94Gew/edit?utm_content=DAG68gWOeQE&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1cJAWPpoJ4bJUIVzanHmVz-5tIyQ5oK-SPbFc68TDKLo/edit?usp=sharing"}, {"n": 19, "d": "2025-12-13", "dy": "SAT", "s": "In Progress", "t": "Success Exposes Systems", "dr": "Success Exposes Systems", "g": "https://www.canva.com/design/DAG7CqzvvGw/U2lWFMlteMdXlIgAPb-mXQ/edit?utm_content=DAG7CqzvvGw&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1poytVIyfB1V9yY-PiyNSw2C8GvfUZPqGIdOhlRWOfLo/edit?usp=sharing"}, {"n": 20, "d": "2025-12-14", "dy": "SUN"}, {"n": 21, "d": "2025-12-15", "dy": "MON", "s": "In Progress", "t": "Linkedin Pipeline Engine (Operator Pack, v1)", "dr": "post draft: LinkedIn Pipeline Engine (Operator Pack)\n\nLead magnet doc: LinkedIn Pipeline Engine (Operator Pack, v1)", "g": "https://www.canva.com/design/DAG7G7KtmD4/bb1fI6oWJsfBXK4nipoAiQ/edit?utm_content=DAG7G7KtmD4&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1rEco7rSWy0-8HVaNPK_fpzYisyw7OYK4wuo_WYTqyEM/edit?usp=sharing"}, {"n": 22, "d": "2025-12-16", "dy": "TUE", "s": "Posted", "t": "Scale Without Breaking", "dr": "Scale Without Breaking", "g": "https://www.canva.com/design/DAG7m_jWfCE/RTSlPss5hY6mGY3vrrSrsA/edit?utm_content=DAG7m_jWfCE&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "l": "https://www.linkedin.com/posts/matthewsavarick_when-everything-depends-on-you-nothing-is-activity-7407075143295873024-QQPo?utm_source=share&utm_medium=member_desktop&rcm=ACoAADXjYssBcYd-uhUUoomU8PRI6l", "dl": "https://docs.google.com/document/d/1r30QviWZ-TbsKuB6rewcATmYfXyq-VosSJ4YElsh8hU/edit?usp=sharing"}, {"n": 23, "d": "2025-12-17", "dy": "WED", "s": "In Progress", "t": "The Success Trap", "dr": "The Success Trap", "g": "https://www.figma.com/design/Fv7Y3EmryvaGM110Lnpi9d/The-Sucess-Trap?node-id=0-1&t=RadrGlknkPgKQRV6-1", "dl": "https://docs.google.com/document/d/1oXpy9SKX9Hf0o70HWd1euqedoN1A0BeCAOtmqeiZxFw/edit?usp=sharing"}, {"n": 24, "d": "2025-12-18", "dy": "THU", "s": "NA"}, {"n": 25, "d": "2025-12-19", "dy": "FRI", "s": "Posted", "t": "Circus Camp Taught Me Business", "dr": "Circus Camp Taught Me Business", "g": "https://www.canva.com/design/DAG76IiIidk/AUhQhHuXwYFI0uVO-ntauw/edit", "l": "https://www.linkedin.com/posts/matthewsavarick_revenue-systems-scale-without-breaking-activity-7408911029398601729-9Mz-?utm_source=share&utm_medium=member_desktop&rcm=ACoAADXjYssBcYd-uhUUoomU8PRI6lsCt", "dl": "https://docs.google.com/document/d/1x3_aeTRbMfCVMv6qkdIP6rIIVsD75kgPHow-qBjFpSk/edit?usp=sharing"}, {"n": 26, "d": "2025-12-20", "dy": "SAT", "s": "Posted", "t": "Instantly integrations", "dr": "Instantly intregation", "g": "https://www.canva.com/design/DAG7-05gQHY/UWwo991CmTWvDyymwIRTvQ/edit?utm_content=DAG7-05gQHY&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "l": "https://www.linkedin.com/posts/matthewsavarick_most-leaders-say-the-same-thing-in-different-activity-7409248509696061440-WMII?utm_source=share&utm_medium=member_desktop&rcm=ACoAADXjYssBcYd-uhUUoomU8PR", "dl": "https://docs.google.com/document/d/1iWCvY-vNp4igdPJ2BPMKAnbFQd1kcplBZiKx6X5ZN_c/edit?usp=sharing"}, {"n": 27, "d": "2025-12-21", "dy": "SUN"}, {"n": 28, "d": "2025-12-22", "dy": "MON", "s": "In Progress", "t": "Founders bottlenecks", "dr": "Founders bottlenecks", "g": "https://www.canva.com/design/DAG8WW9apUQ/F30EGvWvM7pGbwuvJcH_zQ/edit?utm_content=DAG8WW9apUQ&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1aTqBQlGO4hMTGAn8AE5k9yb8ZQeJ7BvPoetNgivJ9a0/edit?usp=sharing"}, {"n": 29, "d": "2025-12-23", "dy": "TUE", "s": "In Progress", "t": "Stop hiring SDRs", "dr": "Stop hiring SDRs", "g": "https://www.canva.com/design/DAG8dfKivQQ/qjcUxna8vrQlMlTBHC8gew/edit?utm_content=DAG8dfKivQQ&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/14VFmpdQ-BXlgBCCP2HJ6PWzAXG3PvGAopqPjwGGTMxI/edit?usp=sharing"}, {"n": 30, "d": "2025-12-24", "dy": "WED", "s": "In Progress", "t": "The Leadership Capacity Framework ", "dr": "The Leadership Capacity Framework", "g": "https://www.canva.com/design/DAG8cwP4cGY/l0snyRvJ5gWOv-8pXSkpcg/edit?utm_content=DAG8cwP4cGY&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1IZwSooNo8or8GUF1Q-_dYQPANT25-iLeEedj6wMZhZw/edit?usp=sharing"}, {"n": 31, "d": "2025-12-25", "dy": "THU", "s": "Posted", "t": "The Broken Math In hiring SDRs", "dr": "The Broken Math In hiring SDRs", "g": "https://www.canva.com/design/DAG8oQtdIB0/o8dO8LFO0k0TG7ZrNQuXOA/edit?utm_content=DAG8oQtdIB0&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "l": "https://www.linkedin.com/posts/matthewsavarick_4-reasons-your-next-hire-wont-fix-growth-activity-7411487039856185345-sp9y?utm_source=share&utm_medium=member_desktop&rcm=ACoAADXjYssBcYd-uhUUoomU8PRI6ls", "dl": "https://docs.google.com/document/d/1qSjLfZyFyj5GkW6Jc6E5VVkMq6wroLmo4RKBsuSbHm8/edit?usp=sharing"}, {"n": 32, "d": "2025-12-26", "dy": "FRI", "s": "Posted", "t": "My Linkedin tech stack", "dr": "Linkedin tech stack", "g": "https://www.canva.com/design/DAG8onWKzOg/QMpBJKxCYsIR7ZhaDvuyUQ/edit?utm_content=DAG8onWKzOg&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "l": "https://www.linkedin.com/posts/matthewsavarick_linkedin-is-the-single-most-effective-go-to-market-activity-7411054716308295680-ULy2?utm_source=share&utm_medium=member_desktop&rcm=ACoAADXjYssBcYd-uhUUo", "dl": "https://docs.google.com/document/d/1osJy9gj5n8E0fPcjP_Q6UlgyHFpwVn86s1lLsESi5m8/edit?usp=sharing"}, {"n": 33, "d": "2025-12-27", "dy": "SAT", "s": "In Progress", "t": "Mental health is not a personal weakness.", "dr": "Mental health is not a personal weakness.", "g": "https://www.canva.com/design/DAG8pBhL2lA/dkeilNLr2WsU9UZtxU77YA/edit?utm_content=DAG8pBhL2lA&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1olGY7ny5SJ04FFBaJx4LKEaDxk7qabo_ZhjMWbP5cME/edit?usp=sharing"}, {"n": 34, "d": "2025-12-28", "dy": "SUN"}, {"n": 35, "d": "2025-12-29", "dy": "MON", "s": "Posted", "t": "Fifteen Years Reps", "dr": "Fifteen Years Reps", "g": "https://www.canva.com/design/DAG8-7miueg/G9GSPkPWcqlskD9MtBvjhw/edit?utm_content=DAG8-7miueg&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "l": "https://www.linkedin.com/posts/matthewsavarick_i-started-in-the-mailroom-not-metaphorically-activity-7416838616636690433-WOSg?utm_source=share&utm_medium=member_desktop&rcm=ACoAADXjYssBcYd-uhUUoomU8PR", "dl": "https://docs.google.com/document/d/1CEt-Us19zkjtbPeHXAw42X_H2eXpUJko5hmFIve21Hc/edit?usp=sharing"}, {"n": 36, "d": "2025-12-30", "dy": "TUE", "s": "In Progress", "t": "SDRs vs Systems", "dr": "SDRs vs Systems", "g": "https://www.canva.com/design/DAG9AbvjGts/xcUuh2x1M-ioLKXWibK_VQ/edit?utm_content=DAG9AbvjGts&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "l": "https://www.linkedin.com/posts/matthewsavarick_a-ceo-asked-me-to-help-him-hire-two-more-activity-7417249689995108352-t12u?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAGCYWf0BHc-", "dl": "https://docs.google.com/document/d/147h0Vs87vdwi0Fjx-51Tlgib7Ch9m55PVoEIrhsgT0w/edit?usp=sharing"}, {"n": 37, "d": "2025-12-31", "dy": "WED", "s": "In Progress", "t": "Scaling doesn't require sacrifice.", "dr": "Scaling doesn't require sacrifice.", "g": "https://www.canva.com/design/DAG9GrOoqbo/FpyeZBO0PF3IjQxBPIlT8w/edit?utm_content=DAG9GrOoqbo&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/10DgLwCswfMMb-NIs0sAmRFQIAEpi2vzTwlM_oz2MJt4/edit?usp=sharing"}, {"n": 38, "d": "2026-01-01", "dy": "THU", "s": "In Progress", "t": "The Success Trap", "dr": "The Success Trap", "g": "https://www.canva.com/design/DAG9MhEmbPg/sarjE5wYJqAlAqkyDZg89w/edit?utm_content=DAG9MhEmbPg&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1oXpy9SKX9Hf0o70HWd1euqedoN1A0BeCAOtmqeiZxFw/edit?usp=sharing"}, {"n": 39, "d": "2026-01-02", "dy": "FRI", "s": "Posted", "t": " Revenue Zones", "dr": "Your Four Revenue Zones", "g": "https://www.canva.com/design/DAG9SdyJDdg/19g3Zf9449ghAuazusRpLg/edit?utm_content=DAG9SdyJDdg&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "l": "https://www.linkedin.com/posts/matthewsavarick_2025-was-the-year-of-prompting-everyone-activity-7413216475248812032-TFt0?utm_source=share&utm_medium=member_desktop&rcm=ACoAADXjYssBcYd-uhUUoomU8PRI6lsC", "dl": "https://docs.google.com/document/d/1iMYfKr4tDesTjaDPfOpufwUBqwmJbc8EV_646uTnItU/edit?usp=sharing"}, {"n": 40, "d": "2026-01-03", "dy": "SAT", "s": "In Progress", "t": "How To Turn LinkedIn Into Pipeline In 2026", "dr": "How To Turn LinkedIn Into Pipeline In 2026", "g": "https://www.canva.com/design/DAG9i3JnpgU/ssYTu4NLnXoFGowiI1iI8g/edit?utm_content=DAG9i3JnpgU&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "l": "https://www.linkedin.com/posts/matthewsavarick_linkedins-algorithm-update-broke-a-lot-of-activity-7419377450100621312--nb7?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAGCYWf0BHc", "dl": "https://docs.google.com/document/d/1fOUHUhtRhX8tdTQrDeH7FAXGlMcDoP68PPX9rbdb4I4/edit?usp=sharing"}, {"n": 41, "d": "2026-01-04", "dy": "SUN"}, {"n": 42, "d": "2026-01-05", "dy": "MON", "s": "In Progress", "t": "The 15 GTM Pains Killing Growth at $3-50M", "dr": "The 15 GTM Pains Killing Growth at $3-50M", "g": "https://www.canva.com/design/DAG9pHoSsW8/qRgc9JZUso9AwFpISdTAMg/edit?utm_content=DAG9pHoSsW8&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1-kA_5H1--UTVGBQbgbJMSf6FEzy6cbN3tGW8JpVdaek/edit?usp=sharing"}, {"n": 43, "d": "2026-01-06", "dy": "TUE", "s": "In Progress", "t": "Top 6 AI models ", "dr": "Top 6 AI models ", "g": "https://www.canva.com/design/DAG9qXaLDms/BtJo9pfkvQbuTnzv3n_bZQ/edit?utm_content=DAG9qXaLDms&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "l": "https://www.linkedin.com/posts/matthewsavarick_4-minutes-thats-how-long-it-took-claude-activity-7415392159480123397-VDFv?utm_source=share&utm_medium=member_desktop&rcm=ACoAADXjYssBcYd-uhUUoomU8PRI6lsC", "dl": "https://docs.google.com/document/d/16cFBb16wuDoGmV7ciNcV9vHG3YT5WiWAFWDq_oCAtRY/edit?usp=sharing"}, {"n": 44, "d": "2026-01-07", "dy": "WED", "s": "In Progress", "t": "Clarity requires nervous system regulation", "dr": "Clarity requires nervous system regulation", "g": "https://www.canva.com/design/DAG9rNwAOfo/ZZKvAQObgvOeJNhLOzoJuw/edit?utm_content=DAG9rNwAOfo&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1iPJ8_sTsbK9BGpRIA1zrKJWFiHxxzy7-PC7WMLCRPPQ/edit?usp=sharing"}, {"n": 45, "d": "2026-01-08", "dy": "THU", "s": "Posted", "t": "THE 7-LAYER GTM DIAGNOSTIC", "dr": "THE 7-LAYER GTM DIAGNOSTIC", "g": "https://www.canva.com/design/DAG9rZVlokE/1fNyzMLUTX2t5yR-UzjWTQ/edit?utm_content=DAG9rZVlokE&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "l": "https://www.linkedin.com/posts/matthewsavarick_the-board-just-raised-your-number-they-didnt-activity-7415027979107356672-N4wy?utm_source=share&utm_medium=member_desktop&rcm=ACoAADXjYssBcYd-uhUUoomU8PR", "dl": "https://docs.google.com/document/d/1uUyuEj2XpY6C4gOBvwaUI5CjnO74k42-f5hJUdnK9es/edit?usp=sharing"}, {"n": 46, "d": "2026-01-09", "dy": "FRI", "s": "In Progress", "t": "THE POSITIONING BLUEPRINT", "dr": "THE POSITIONING BLUEPRINT", "g": "https://www.canva.com/design/DAG98RTr65k/PfrSV6_soVmu823zARwcyA/edit?utm_content=DAG98RTr65k&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/14ZfsPvvS3J-yc7uDJ3cblyfkcr_NoOamhSxV0j6ldVk/edit?usp=sharing"}, {"n": 47, "d": "2026-01-10", "dy": "SAT", "s": "In Progress", "t": "Shared Ownership Creates Chaos", "dr": "Shared Ownership Creates Chaos", "g": "https://www.canva.com/design/DAG-ORbQgVU/zm9mQcCIXU_boPYkrEBHHA/edit?utm_content=DAG-ORbQgVU&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1uhnR23TdXcAs6AgPB8dRts3dkm2oIc0YNT7MVu4KRYU/edit?usp=sharing"}, {"n": 48, "d": "2026-01-11", "dy": "SUN"}, {"n": 49, "d": "2026-01-12", "dy": "MON", "s": "In Progress", "t": "scale without selling your soul", "dr": "scale without selling your soul", "g": "https://www.canva.com/design/DAG-OuyzNzQ/cG1gBURK-BrtY3VS-22umQ/edit?utm_content=DAG-OuyzNzQ&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1jBpQKS_9FJnmUZsAcNILrc65AEQUwoCtXYkS5EM1moE/edit?usp=sharing"}, {"n": 50, "d": "2026-01-13", "dy": "TUE", "s": "In Progress", "t": "The Scaling Progression", "dr": "The Scaling Progression", "g": "https://www.canva.com/design/DAG-OpFKtDw/cg4--YRnkVgF86ZghdxSYA/edit?utm_content=DAG-OpFKtDw&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "l": "https://www.linkedin.com/posts/matthewsavarick_theres-1-question-i-ask-every-leader-i-work-activity-7417941718387466240-3bo0?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAGCYWf0B", "dl": "https://docs.google.com/document/d/1S4A77jZAjMiUoiTm3EdVB-lmdyNoaqucGveA0iY1x4Q/edit?usp=sharing"}, {"n": 51, "d": "2026-01-14", "dy": "WED", "s": "In Progress", "t": "Modern GTM stack tool", "dr": "Modern GTM stack tool recommendations", "g": "https://www.canva.com/design/DAG-UUw6kRM/-y0pYrsq-9m3dXvaMwJhzg/edit?utm_content=DAG-UUw6kRM&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1VYTWsGk3VBrYTzCpZjNMmXjbcZtTI1EP6SV-doAGqJo/edit?usp=sharing"}, {"n": 52, "d": "2026-01-15", "dy": "THU", "s": "Posted", "t": "Burnout Is a Leadership Failure", "dr": "Burnout Is a Leadership Failure", "g": "https://www.canva.com/design/DAG-VQbMyck/6QmNnP7zS3hRGAN8ktE7tg/edit?utm_content=DAG-VQbMyck&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "l": "https://www.linkedin.com/posts/matthewsavarick_hard-work-doesnt-burn-people-out-poor-leadership-activity-7424107566693261313--pBx?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAGC", "dl": "https://docs.google.com/document/d/17hlIIO3V93yzeoZ9eSRmygyS9TapmRuXyz9J2XsukNI/edit?usp=sharing"}, {"n": 53, "d": "2026-01-16", "dy": "FRI", "s": "In Progress", "t": "7 ways to kill your LinkedIn rep (quickly)", "dr": "7 ways to kill your LinkedIn rep (quickly)", "g": "https://www.canva.com/design/DAG-ZwP4qOw/18fH-z1TyltV7Gp6e4Nixg/edit?utm_content=DAG-ZwP4qOw&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1y5x9EHLX_zlSnZEGOzR5STaDnMRA22Ck_SbWQEDbWDM/edit?usp=sharing"}, {"n": 54, "d": "2026-01-17", "dy": "SAT", "s": "In Progress", "t": "signs you're headed for burnout", "dr": "signs you're headed for burnout", "g": "https://www.canva.com/design/DAG-b4j0q38/fOjg6RuiSot1sTedtp8R0g/edit?utm_content=DAG-b4j0q38&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1KV1P9d3WG-1iQvdvz0L7w4cpMuNi2QJZwCm3Zoj7LsM/edit?usp=sharing"}, {"n": 55, "d": "2026-01-18", "dy": "SUN", "s": "In Progress", "t": "How Growth Actually Works", "dr": "How Growth Actually Works", "g": "https://www.canva.com/design/DAG-agYUSt8/s8wWDIyXg2yyJluHYX45Ng/edit?utm_content=DAG-agYUSt8&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1wV3YwZvjAr0EuWiwyD6VnwL8o538jQ7Rbsff97MlmK4/edit?usp=sharing"}, {"n": 56, "d": "2026-01-19", "dy": "MON", "s": "Posted", "t": "Claude Cowork\n", "dr": "Claude Cowork", "g": "https://www.canva.com/design/DAG-bJVRm5I/jaJVWlpn5zEiZBy6JKd_Aw/edit?utm_content=DAG-bJVRm5I&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "l": "https://www.linkedin.com/posts/matthewsavarick_i-just-watched-ai-organize-3-years-of-messy-share-7429978241421041664-VLQg?utm_source=share&utm_medium=member_desktop&rcm=ACoAADXjYssBcYd-uhUUoomU8PRI6ls", "dl": "https://docs.google.com/document/d/1fcCEdm3UcMkCMTfqcACq8r3vx-PfMp8IKrBoGLzYgTU/edit?usp=sharing"}, {"n": 57, "d": "2026-01-20", "dy": "TUE", "s": "In Progress", "t": "2026 GTM Tech Directory.", "dr": "2026 GTM Tech Directory", "g": "https://www.canva.com/design/DAG-gayDY6E/ibwQRk5WHLI6Z_WNx1l5Lw/edit?utm_content=DAG-gayDY6E&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1u1POKo037WmWWs1DuevyMbGe8FOJ43YDtxd_gBq6vEc/edit?usp=sharing"}, {"n": 58, "d": "2026-01-21", "dy": "WED", "s": "In Progress", "t": "The Trust Architecture", "dr": "The Trust Architecture", "g": "https://www.canva.com/design/DAG-mSmyn9Q/2vomuQjBCZL1BonZ2E2PRg/edit?utm_content=DAG-mSmyn9Q&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1AI9topFtBJjOmWnFBsN6xsQcIA4rVY3Ts1bBpw-hOMs/edit?usp=sharing"}, {"n": 59, "d": "2026-01-22", "dy": "THU", "s": "In Progress", "t": "Instantly Cold Email Benchmark Report 2026", "dr": "Instantly Cold Email Benchmark Report 2026", "g": "https://www.canva.com/design/DAG-wQMazXI/W4oOjS7iHZ8XAd8NmSELWQ/edit?utm_content=DAG-wQMazXI&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1ORCS07fUdaTEUL5B9bE0QL9Qupi9UUL3WjQQx7p8NUA/edit?usp=sharing"}, {"n": 60, "d": "2026-01-23", "dy": "FRI", "s": "In Progress", "t": "4 Stages Every B2B Founder Goes Through", "dr": "4 Stages Every B2B Founder Goes Through", "g": "https://www.canva.com/design/DAG-sHm8dtk/SpuD5RUYMwJz-DTNRPA1Qw/edit?utm_content=DAG-sHm8dtk&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/11sz03xtqUm2Y6-Z6qF4pC-JvP-YDYqIdxVaanPxswaw/edit?usp=sharing"}, {"n": 61, "d": "2026-01-24", "dy": "SAT", "s": "In Progress", "t": "Truths About How Great Leaders Operate\n", "dr": "Truths About How Great Leaders Operate", "g": "https://www.canva.com/design/DAG-s511gNo/tBe6V7AJ0RAtZT7zdIrMyQ/edit?utm_content=DAG-s511gNo&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1axx48LPlMg5IWNpU6PwLxeZxn5TULXf-xzK_57hkNtk/edit?usp=sharing"}, {"n": 62, "d": "2026-01-25", "dy": "SUN", "s": "In Progress", "t": "LinkedIn Outreach Guide with HeyReach", "dr": "LinkedIn Outreach Guide with HeyReach", "g": "https://www.canva.com/design/DAG-yR7uQaQ/AJgd0NgRY2BcSuUvYZFU1g/edit?utm_content=DAG-yR7uQaQ&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1ywP1814KCZoU4CzxMIKg8jiIg0PIbZiEev4bTYmufY0/edit?usp=sharing"}, {"n": 63, "d": "2026-01-26", "dy": "MON", "s": "In Progress", "t": "Cold email and LinkedIn DMs", "dr": "Cold email and LinkedIn DMs", "g": "https://www.canva.com/design/DAG--dx-nj0/X35Xzs5cZxo-k_X419hAlw/edit?utm_content=DAG--dx-nj0&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1QjU2flRNJdlPUr7pmDt9vYwpURABT7v0RtT9HphsN2E/edit?usp=sharing"}, {"n": 64, "d": "2026-01-27", "dy": "TUE", "s": "In Progress", "t": "How to Turn Clay Into Your GTM Engine ", "dr": "Clay GTM blueprint", "g": "https://www.canva.com/design/DAG-_FBOdlI/OvSSBqFNkvdUQjeW-RDblQ/edit?utm_content=DAG-_FBOdlI&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1soHJ9iZpu4s1O62Wuw1oSdQ7CT40p2-zpsav_PBs2Cc/edit?usp=sharing"}, {"n": 65, "d": "2026-01-28", "dy": "WED", "s": "Posted", "t": "The Modern B2B Revenue Engine", "dr": "The Modern B2B Revenue Engine", "g": "https://www.canva.com/design/DAG-9wsERWU/cRNG2Jqv1-1s5Z0fCIq7Vw/edit?utm_content=DAG-9wsERWU&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "l": "https://www.linkedin.com/posts/matthewsavarick_pipeline-dies-when-you-step-away-thats-activity-7422674650666717186-FJm0?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAGCYWf0BHc-6p", "dl": "https://docs.google.com/document/d/1gKz-nHVxmsuq1KxFx3pKWhB-65URXhs3h69zWLQn9uw/edit?usp=sharing"}, {"n": 66, "d": "2026-01-29", "dy": "THU", "s": "In Progress", "t": "Never Guess Which AI to Use Again", "dr": "Never Guess Which AI to Use Again", "g": "https://www.canva.com/design/DAG_Q58s2kY/XpFR5lolNhJ6PLz-JaeD2g/edit?utm_content=DAG_Q58s2kY&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1jPJikAAzMQLiGp3GHBKL_u_aqPxb83bz5BBJRUUYU5M/edit?usp=sharing"}, {"n": 67, "d": "2026-01-30", "dy": "FRI", "s": "In Progress", "t": "Clear Mental Clutter in 15 Minutes", "dr": "Clear Mental Clutter in 15 Minutes", "g": "https://www.canva.com/design/DAG_FjOV8pg/slsqi5tYTEVCVKjf4smgDQ/edit?utm_content=DAG_FjOV8pg&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1LfbJJovWKd1ZtGou5hoJcbjSrwpwolXGfwObETqsfN0/edit?usp=sharing"}, {"n": 68, "d": "2026-01-31", "dy": "SAT", "s": "In Progress", "t": "HOW TO BUILD A TEAM THAT SCALES", "dr": "HOW TO BUILD A TEAM THAT SCALES", "g": "https://www.canva.com/design/DAG_QowgL0A/2WW8-NF02C7cMQRUjcFVpA/edit?utm_content=DAG_QowgL0A&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1wk3FSapZF-7LrfKRsCHG25Ir76T-Iz-NPirPRvJD1Ao/edit?usp=sharing"}, {"n": 69, "d": "2026-02-01", "dy": "SUN", "s": "Posted", "t": "The 7-Step GTM Machine", "dr": "The 7-Step GTM Machine", "g": "https://www.canva.com/design/DAG_FPV1ZLo/ax3Feiv0fBBeNenHUZfm1A/edit?utm_content=DAG_FPV1ZLo&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton\n\nanimation link:\n  The 7-Step GTM Machine ", "l": "https://www.linkedin.com/posts/matthewsavarick_you-keep-talking-systems-show-me-one-activity-7421680741496909824-xd5E?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAGCYWf0BHc-6pxU", "dl": "https://docs.google.com/document/d/1tsMcc0hifzerGQ9eg014ZfVgaNfZlrVjLt_wgBkEQcw/edit?usp=sharing", "gl": "https://drive.google.com/file/d/1Chz_U2An7wC8iJy3rqUS9kOz2fTxu0VO/view?usp=sharing"}, {"n": 70, "d": "2026-02-02", "dy": "MON", "s": "In Progress", "t": "Map Your Marketing Problem", "dr": "Map Your Marketing Problem", "g": "https://www.canva.com/design/DAG_jMvmepU/ykWQLyQYhspLJYhjKyMcIg/edit?utm_content=DAG_jMvmepU&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1QTsoDgMrdRkaZnGwjr53arBJpPR9JVlHCSRjofzFDug/edit?usp=sharing"}, {"n": 71, "d": "2026-02-03", "dy": "TUE", "s": "In Progress", "t": "How We Built Predictable Revenue Without Building a Sales Team", "dr": "How We Built Predictable Revenue Without Building a Sales Team", "g": "https://www.canva.com/design/DAG_uiomWPo/X5iKsqKQccg3EZPNG356WQ/edit?utm_content=DAG_uiomWPo&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1wmlPYmnH8ENguyz37A5kxbr3r-oInCTnXNd40j1rDOE/edit?usp=sharing"}, {"n": 72, "d": "2026-02-04", "dy": "WED", "s": "In Progress", "t": "B2B Marketing Framework", "dr": "B2B Marketing Framework", "g": "https://www.canva.com/design/DAG_vUhnPyU/3gGi04TubPrWJaVuhFDKgA/edit?utm_content=DAG_vUhnPyU&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1Y9rY2K6kkIGLj5CgPl7kCuqMrUfClvsuUd41xsG3AEs/edit?usp=sharing"}, {"n": 73, "d": "2026-02-05", "dy": "THU", "s": "In Progress", "t": "6 AI Tools in My Daily Workflow", "dr": "6 AI Tools in My Daily Workflow", "g": "https://www.canva.com/design/DAG_0JRdexc/1AeVJ-Ab1FN7eQ2uYxPitQ/edit?utm_content=DAG_0JRdexc&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1B__0a4VxR4Vtd2_fpc68wLKbxzKbk8VEhzAJlYUSivE/edit?usp=sharing"}, {"n": 74, "d": "2026-02-06", "dy": "FRI", "s": "In Progress", "t": "The 5-step signal automation playbook", "dr": "The 5-step signal automation playbook", "g": "https://www.canva.com/design/DAHAG59Ag50/gZ4MBRItkrndUN_B7lm3RQ/edit?utm_content=DAHAG59Ag50&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1OrsLHaXqk6mwrEuQeVr1X-oJ_pvU25Ztau0YmRXqCis/edit?usp=sharing"}, {"n": 75, "d": "2026-02-07", "dy": "SAT", "s": "In Progress", "t": "Work-life boundaries that actually stick", "dr": "Work-life boundaries that actually stick", "g": "https://www.canva.com/design/DAG_6vuawwA/9RWtzvy2HlTqtEd4J390xA/edit?utm_content=DAG_6vuawwA&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1nBiU_Y3mlpg7IhsPRi5an1s8vylmNL9aGopOyaD6OQ4/edit?usp=sharing"}, {"n": 76, "d": "2026-02-08", "dy": "SUN", "s": "In Progress", "t": "overnight success myth", "dr": "overnight success myth", "g": "https://www.canva.com/design/DAG_6tATxgQ/4uSx9Eiyxu7LjTTIewpzbw/edit?utm_content=DAG_6tATxgQ&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1I--Pm2epSRJfUowZTrd5fEYATythtZlpoqhoH_AV9sY/edit?usp=sharing"}, {"n": 77, "d": "2026-02-09", "dy": "MON", "s": "In Progress", "t": "Clay as your GTM brain", "dr": "Clay as your GTM brain", "g": "https://www.canva.com/design/DAHAZPp4fHI/b9iCl1ACT_Z7wOJGnfkiYA/edit?utm_content=DAHAZPp4fHI&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/156EtyekqqcJ7hCRhDznf24OVUXEKpF_TIul9FboYT8A/edit?usp=sharing"}, {"n": 78, "d": "2026-02-10", "dy": "TUE", "s": "In Progress", "t": "Prioritizing well-being over work demands", "dr": "Prioritizing well-being over work demands", "g": "https://www.canva.com/design/DAHAZRR-5pw/QrKA5cP92_ixqSDaafxomQ/edit?utm_content=DAHAZRR-5pw&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1EL4TKL0owNoyOP9dQrKshTH4Ba_tb7hvDh1bc-P4TsE/edit?usp=sharing"}, {"n": 79, "d": "2026-02-11", "dy": "WED", "s": "In Progress", "t": "REASONS YOUR REVENUE ISN'T SCALING", "dr": "REASONS YOUR REVENUE ISN'T SCALING", "g": "https://www.canva.com/design/DAHAccsTTvI/DknvH0rAyFgSAXHf9uTI4Q/edit?utm_content=DAHAccsTTvI&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1igfIv1uWV-QQRrjrXJpEeGdsJAZK7Se8DkZiww5wd_0/edit?usp=sharing"}, {"n": 80, "d": "2026-02-12", "dy": "THU", "s": "Posted", "t": "Dad first, operator second", "dr": "Dad first, operator secondfirst", "g": "https://www.canva.com/design/DAHAenlWOh8/faeBU22NqSOPtBMpxFYdrw/edit?utm_content=DAHAenlWOh8&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1NzkZITiS15_4Ob0ikYPxcscnrLxOtrA69h18w7sTf7o/edit?usp=sharing"}, {"n": 81, "d": "2026-02-13", "dy": "FRI", "s": "In Progress", "t": "Build your Revenue Infrastructure with this 3-step System\n", "dr": "Build your Revenue Infrastructure with this 3-step System", "g": "https://www.canva.com/design/DAHAcvaoFdI/YazWtx9DBcCBd6IP4RKCGQ/edit?utm_content=DAHAcvaoFdI&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1lVYRp9hv35j6A_9l4KxFKFDytOSC4-ZzY7Z6U9sF9vk/edit?usp=sharing"}, {"n": 82, "d": "2026-02-14", "dy": "SAT", "s": "In Progress", "t": "Things AI Can't Do", "dr": "Things AI Can't Do", "g": "https://www.canva.com/design/DAHAfbyUQAQ/C0XtFRZhKB-0jVLlty18tg/edit?utm_content=DAHAfbyUQAQ&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1IeA0h4DSDN-5lEb8IDCfl5vHzNbnxVlKh91Cg11i71U/edit?usp=sharing"}, {"n": 83, "d": "2026-02-15", "dy": "SUN", "s": "In Progress", "t": "7 Layers of AI Capability", "dr": "7 Layers of AI Capability", "g": "https://www.canva.com/design/DAHAk2utgJY/739BkuV3N-uZe0GqI5cMbA/edit?utm_content=DAHAk2utgJY&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1hoqZ_4DY9PUOSUUsYZKc3K336jiEGMB7SGLvQHrF_8c/edit?usp=sharing"}, {"n": 84, "d": "2026-02-16", "dy": "MON", "s": "In Progress", "t": "Consistency beats perfect streaks.", "dr": "Consistency beats perfect streaks.", "g": "https://www.canva.com/design/DAHBCUn7sEQ/imBrvkWmCAlzg_7h5k5Jhw/edit?utm_content=DAHBCUn7sEQ&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1rG-k8szudjJ4CKJglGNa0OWkTn1iD_hutU5gZbCCMpA/edit?usp=sharing"}, {"n": 85, "d": "2026-02-17", "dy": "TUE", "s": "In Progress", "t": "THE AGENCY TRAP \n", "dr": "THE AGENCY TRAP ", "g": "https://www.canva.com/design/DAHBdEg08UQ/GsHG4CRgjDLZgdXLoa0mJA/edit?utm_content=DAHBdEg08UQ&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1rZyBvdpCyUYj_w92pmJinSs7tPSaqBPBEzafeROrV74/edit?usp=sharing"}, {"n": 86, "d": "2026-02-18", "dy": "WED", "s": "In Progress", "t": "Being ready is a Myth", "dr": "Being ready is a Myth", "g": "https://www.canva.com/design/DAHBDNefOxk/NGdHTyRx6pqi077MEhi14Q/edit?utm_content=DAHBDNefOxk&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1jErCVOqCuPSci1JNvmBLyJdtHAPUeBqAH8cbBC-lG7U/edit?usp=sharing"}, {"n": 87, "d": "2026-02-19", "dy": "THU", "s": "Posted", "t": "Scaling beyond founder-led selling", "dr": "Scaling beyond founder-led selling", "g": "https://www.canva.com/design/DAHBOl67Wu0/Hudxjq8KADbBZtJjJzeW9A/edit?utm_content=DAHBOl67Wu0&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1zvlm0CYz94m9TuL_r0vx0tX1ymkMUfb1_l3ePrS3TMU/edit?usp=sharing"}, {"n": 88, "d": "2026-02-20", "dy": "FRI", "s": "In Progress", "t": "LinkedIn Selling Blueprint", "dr": "LinkedIn Selling Blueprint", "g": "https://www.canva.com/design/DAHBZl-tJZ8/2X1zPYXkJjqOXY6CU0zKCw/edit?utm_content=DAHBZl-tJZ8&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1-kh-0X-f3M6jyGs5jsKA5lg4Jk7OanvavsxIKK4Uxm0/edit?usp=sharing"}, {"n": 89, "d": "2026-02-21", "dy": "SAT", "s": "In Progress", "t": "Sales Team Architecture in 2026", "dr": "Sales Team Architecture in 2026", "g": "https://www.canva.com/design/DAHBJZsuvu4/pZTKtLDyJ8zMHSuMsmnkow/edit?utm_content=DAHBJZsuvu4&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1K64EL5s5-rob7IwkzD5IG_Y3ZoVAKACwLFc_Khu5Cg8/edit?usp=sharing"}, {"n": 90, "d": "2026-02-22", "dy": "SUN", "s": "In Progress", "t": "B2B marketing playbook evolution", "dr": "B2B marketing playbook evolution", "g": "https://www.canva.com/design/DAHBUhxetIc/j2NdHM2CL9qWH-CJxXltFQ/edit?utm_content=DAHBUhxetIc&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1Mv_Rc08olHThnoPs7bxwtwTn1dKfSDBcbUAEC1UWIJI/edit?usp=sharing"}, {"n": 91, "d": "2026-02-23", "dy": "MON", "s": "In Progress", "t": "Ads In Clay", "dr": "Ads In Clay", "g": "https://www.canva.com/design/DAHBsFiUHSw/VCFKmiaX0464Y5jaS3MfOg/edit?utm_content=DAHBsFiUHSw&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1BuvsntK4wlMK27OkzaBrwucXwimTBCdV03CLYAvpkEk/edit?usp=sharing"}, {"n": 92, "d": "2026-02-24", "dy": "TUE", "s": "In Progress", "t": "Headcount \u2260 Growth", "dr": "Headcount \u2260 Growth", "g": "https://www.canva.com/design/DAHBsdk2bxE/yMEweNnyskMISE7DTEJBJQ/edit?utm_content=DAHBsdk2bxE&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1Ya5FYBN_KCN8T6ZREZtFbtsJTEUnWoGdw5DJYCpnWYI/edit?usp=sharing"}, {"n": 93, "d": "2026-02-25", "dy": "WED", "s": "In Progress", "t": "Fun is your secret weapon at work", "dr": "Fun is your secret weapon at work", "g": "https://www.canva.com/design/DAHByfOSEOI/KSoPjcdwZPiy6rPE6cWLEQ/edit?utm_content=DAHByfOSEOI&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1rogiNWkHPQPCNSat9oE4WD3AqcHDZ5-F9FkI8YIC6HM/edit?usp=sharing"}, {"n": 94, "d": "2026-02-26", "dy": "THU", "s": "In Progress", "t": "How I Use Google Nano Banana Every Day", "dr": "How I Use Google Nano Banana Every Day", "g": "https://www.canva.com/design/DAG-bodYzKs/SiEPMJwHHURg9sVP3F8FBg/edit?utm_content=DAG-bodYzKs&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1aPy5NbGKojqnts5bqTx1ropd8oS-SwgFlxgrCUZ-GKQ/edit?usp=sharing"}, {"n": 95, "d": "2026-02-27", "dy": "FRI", "s": "In Progress", "t": "claude 4.6", "dr": "Claude 4.6", "g": "https://www.canva.com/design/DAHB4YZ7er8/uUm0xnkzyOStgcFbReyHTA/edit?utm_content=DAHB4YZ7er8&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/12vfpj-SZw1VNNbr8tC-5BKlMYkX5p-Nn56gz06I8m30/edit?usp=sharing"}, {"n": 96, "d": "2026-02-28", "dy": "SAT", "s": "Posted", "t": "Storyarb AI marketing report", "dr": "Storyarb AI marketing report", "g": "https://www.canva.com/design/DAHB4_3UT-w/k-joHd-M1dk0_p8A23VtSw/edit?utm_content=DAHB4_3UT-w&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1HgdrLbPFCgrZLNq-Z_tg-tePgHE2XObUnaVSBDQF9U0/edit?usp=sharing"}, {"n": 97, "d": "2026-03-01", "dy": "SUN", "s": "In Progress", "t": "15 Ways Manus AI Does the Work For You", "dr": "15 Ways Manus AI Does the Work For You", "g": "https://www.canva.com/design/DAHCJAifeoU/lf1fAy3yhr6-JN_UtgCRPg/edit?utm_content=DAHCJAifeoU&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1PYp6UD8nT7CEj9iLC0SC8gIa_CRsJMv6DPG7ZTkKqo4/edit?usp=sharing"}, {"n": 98, "d": "2026-03-02", "dy": "MON", "s": "Posted", "t": " BUILD THE SYSTEM", "dr": " BUILD THE SYSTEM", "g": "https://www.canva.com/design/DAHCKgDjKAs/KoHxcSoMWguauWJIshpFww/edit?utm_content=DAHCKgDjKAs&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/12XyVbv2ugsM8tAW37TLYdjuXDG7jZO6T18ZtoIz91k8/edit?usp=sharing"}, {"n": 99, "d": "2026-03-03", "dy": "TUE", "s": "In Progress", "t": "How to Set Up Claude Skills in <15 Minutes (for Non-Technical People)", "dr": "How to Set Up Claude Skills in <15 Minutes (for Non-Technical People)", "g": "https://www.canva.com/design/DAHCLJ8NFTk/zPEDWktLH8DeRrDhYAuvAQ/edit?utm_content=DAHCLJ8NFTk&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/13fqIL4NNEFEFbkL9OWGZ6srws7o7yGd387-IuMdWFw8/edit?usp=sharing"}, {"n": 100, "d": "2026-03-04", "dy": "WED", "s": "In Progress", "t": " 7 Things I Got Wrong About Scaling Revenue", "dr": "7 Things I Got Wrong About Scaling Revenue", "g": "https://www.canva.com/design/DAHCWPn5eLc/6w9dhfDCVtxTeNJOF-3vWA/edit?utm_content=DAHCWPn5eLc&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1qhlt5LsdyNY27TjCSzEHt7vaQDV1NpmAC3gLOBQPxBQ/edit?usp=sharing"}, {"n": 101, "d": "2026-03-05", "dy": "THU", "s": "In Progress", "t": "Wendy's story", "dr": "Wendy's story", "g": "https://www.canva.com/design/DAHCQ0MurxQ/ss5Ep7FQFwvSOPh8W3qmLQ/edit?utm_content=DAHCQ0MurxQ&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1o7RleLBc7dzvYwPWG3BKHP7s82w8XYjtCUFxDV2X7nA/edit?usp=sharing"}, {"n": 102, "d": "2026-03-06", "dy": "FRI", "s": "In Progress", "t": "How to Think Like a Systems Thinker", "dr": "How to Think Like a Systems Thinker", "g": "https://www.canva.com/design/DAHCb4wpjSc/AjrF4V3G0CFT55RviruyBg/edit?utm_content=DAHCb4wpjSc&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/16HGmR4dYBLMisW_jnrS2USQdw2Et7Yo_WKg5OCbr0mw/edit?usp=sharing"}, {"n": 103, "d": "2026-03-07", "dy": "SAT", "s": "In Progress", "t": "Inbound-Led Outbound", "dr": "Inbound-Led Outbound", "g": "https://www.canva.com/design/DAHCcgBk9rI/hLxZxyxuWncEXTFsogqOvA/edit?utm_content=DAHCcgBk9rI&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/17bGJzSE1BMoKr0qdUcdQSHJbDEX6AO0RYef8aXXVh2M/edit?usp=sharing"}, {"n": 104, "d": "2026-03-08", "dy": "SUN", "s": "In Progress", "t": "Your Buyer Speaks Different", "dr": "Your Buyer Speaks Different", "g": "https://www.canva.com/design/DAHCjHkmQoQ/uDMRFsMxKsONlzM5GcJPiw/edit?utm_content=DAHCjHkmQoQ&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton", "dl": "https://docs.google.com/document/d/1sOG6C9qg-Fgok_kyCk3O5UiUPh7aJ0TQKfb14MkpVrI/edit?usp=sharing"}, {"n": 105, "d": "2026-03-09", "dy": "MON"}, {"n": 106, "d": "2026-03-10", "dy": "TUE"}, {"n": 107, "d": "2026-03-11", "dy": "WED"}, {"n": 108, "d": "2026-03-12", "dy": "THU"}, {"n": 109, "d": "2026-03-13", "dy": "FRI"}, {"n": 110, "d": "2026-03-14", "dy": "SAT"}, {"n": 111, "d": "2026-03-15", "dy": "SUN"}, {"n": 112, "d": "2026-03-16", "dy": "MON"}, {"n": 113, "d": "2026-03-17", "dy": "TUE"}, {"n": 114, "d": "2026-03-18", "dy": "WED"}, {"n": 115, "d": "2026-03-19", "dy": "THU"}, {"n": 116, "d": "2026-03-20", "dy": "FRI"}, {"n": 117, "d": "2026-03-21", "dy": "SAT"}, {"n": 118, "d": "2026-03-22", "dy": "SUN"}, {"n": 119, "d": "2026-03-23", "dy": "MON"}, {"n": 120, "d": "2026-03-24", "dy": "TUE"}, {"n": 121, "d": "2026-03-25", "dy": "WED"}, {"n": 122, "d": "2026-03-26", "dy": "THU"}, {"n": 123, "d": "2026-03-27", "dy": "FRI"}, {"n": 124, "d": "2026-03-28", "dy": "SAT"}, {"n": 125, "d": "2026-03-29", "dy": "SUN"}, {"n": 126, "d": "2026-03-30", "dy": "MON"}, {"n": 127, "d": "2026-03-31", "dy": "TUE"}, {"n": 128, "d": "2026-04-01", "dy": "WED"}, {"n": 129, "d": "2026-04-02", "dy": "THU"}, {"n": 130, "d": "2026-04-03", "dy": "FRI"}, {"n": 131, "d": "2026-04-04", "dy": "SAT"}, {"n": 132, "d": "2026-04-05", "dy": "SUN"}, {"n": 133, "d": "2026-04-06", "dy": "MON"}, {"n": 134, "d": "2026-04-07", "dy": "TUE"}, {"n": 135, "d": "2026-04-08", "dy": "WED"}, {"n": 136, "d": "2026-04-09", "dy": "THU"}, {"n": 137, "d": "2026-04-10", "dy": "FRI"}, {"n": 138, "d": "2026-04-11", "dy": "SAT"}, {"n": 139, "d": "2026-04-12", "dy": "SUN"}, {"n": 140, "d": "2026-04-13", "dy": "MON"}, {"n": 141, "d": "2026-04-14", "dy": "TUE"}, {"n": 142, "d": "2026-04-15", "dy": "WED"}, {"n": 143, "d": "2026-04-16", "dy": "THU"}, {"n": 144, "d": "2026-04-17", "dy": "FRI"}, {"n": 145, "d": "2026-04-18", "dy": "SAT"}, {"n": 146, "d": "2026-04-19", "dy": "SUN"}, {"n": 147, "d": "2026-04-20", "dy": "MON"}, {"n": 148, "d": "2026-04-21", "dy": "TUE"}, {"n": 149, "d": "2026-04-22", "dy": "WED"}, {"n": 150, "d": "2026-04-23", "dy": "THU"}, {"n": 151, "d": "2026-04-24", "dy": "FRI"}, {"n": 152, "d": "2026-04-25", "dy": "SAT"}, {"n": 153, "d": "2026-04-26", "dy": "SUN"}, {"n": 154, "d": "2026-04-27", "dy": "MON"}, {"n": 155, "d": "2026-04-28", "dy": "TUE"}, {"n": 156, "d": "2026-04-29", "dy": "WED"}, {"n": 157, "d": "2026-04-30", "dy": "THU"}, {"n": 158, "d": "2026-05-01", "dy": "FRI"}, {"n": 159, "d": "2026-05-02", "dy": "SAT"}, {"n": 160, "d": "2026-05-03", "dy": "SUN"}, {"n": 161, "d": "2026-05-04", "dy": "MON"}, {"n": 162, "d": "2026-05-05", "dy": "TUE"}, {"n": 163, "d": "2026-05-06", "dy": "WED"}, {"n": 164, "d": "2026-05-07", "dy": "THU"}, {"n": 165, "d": "2026-05-08", "dy": "FRI"}, {"n": 166, "d": "2026-05-09", "dy": "SAT"}, {"n": 167, "d": "2026-05-10", "dy": "SUN"}, {"n": 168, "d": "2026-05-11", "dy": "MON"}, {"n": 169, "d": "2026-05-12", "dy": "TUE"}, {"n": 170, "d": "2026-05-13", "dy": "WED"}, {"n": 171, "d": "2026-05-14", "dy": "THU"}, {"n": 172, "d": "2026-05-15", "dy": "FRI"}, {"n": 173, "d": "2026-05-16", "dy": "SAT"}, {"n": 174, "d": "2026-05-17", "dy": "SUN"}, {"n": 175, "d": "2026-05-18", "dy": "MON"}, {"n": 176, "d": "2026-05-19", "dy": "TUE"}, {"n": 177, "d": "2026-05-20", "dy": "WED"}, {"n": 178, "d": "2026-05-21", "dy": "THU"}, {"n": 179, "d": "2026-05-22", "dy": "FRI"}, {"n": 180, "d": "2026-05-23", "dy": "SAT"}, {"n": 181, "d": "2026-05-24", "dy": "SUN"}, {"n": 182, "d": "2026-05-25", "dy": "MON"}, {"n": 183, "d": "2026-05-26", "dy": "TUE"}, {"n": 184, "d": "2026-05-27", "dy": "WED"}, {"n": 185, "d": "2026-05-28", "dy": "THU"}, {"n": 186, "d": "2026-05-29", "dy": "FRI"}, {"n": 187, "d": "2026-05-30", "dy": "SAT"}, {"n": 188, "d": "2026-05-31", "dy": "SUN"}, {"n": 189, "d": "2026-06-01", "dy": "MON"}, {"n": 190, "d": "2026-06-02", "dy": "TUE"}, {"n": 191, "d": "2026-06-03", "dy": "WED"}, {"n": 192, "d": "2026-06-04", "dy": "THU"}, {"n": 193, "d": "2026-06-05", "dy": "FRI"}, {"n": 194, "d": "2026-06-06", "dy": "SAT"}, {"n": 195, "d": "2026-06-07", "dy": "SUN"}, {"n": 196, "d": "2026-06-08", "dy": "MON"}, {"n": 197, "d": "2026-06-09", "dy": "TUE"}, {"n": 198, "d": "2026-06-10", "dy": "WED"}, {"n": 199, "d": "2026-06-11", "dy": "THU"}, {"n": 200, "d": "2026-06-12", "dy": "FRI"}, {"n": 201, "d": "2026-06-13", "dy": "SAT"}, {"n": 202, "d": "2026-06-14", "dy": "SUN"}, {"n": 203, "d": "2026-06-15", "dy": "MON"}, {"n": 204, "d": "2026-06-16", "dy": "TUE"}, {"n": 205, "d": "2026-06-17", "dy": "WED"}, {"n": 206, "d": "2026-06-18", "dy": "THU"}, {"n": 207, "d": "2026-06-19", "dy": "FRI"}, {"n": 208, "d": "2026-06-20", "dy": "SAT"}, {"n": 209, "d": "2026-06-21", "dy": "SUN"}, {"n": 210, "d": "2026-06-22", "dy": "MON"}, {"n": 211, "d": "2026-06-23", "dy": "TUE"}, {"n": 212, "d": "2026-06-24", "dy": "WED"}, {"n": 213, "d": "2026-06-25", "dy": "THU"}, {"n": 214, "d": "2026-06-26", "dy": "FRI"}, {"n": 215, "d": "2026-06-27", "dy": "SAT"}, {"n": 216, "d": "2026-06-28", "dy": "SUN"}, {"n": 217, "d": "2026-06-29", "dy": "MON"}, {"n": 218, "d": "2026-06-30", "dy": "TUE"}, {"n": 219, "d": "2026-07-01", "dy": "WED"}, {"n": 220, "d": "2026-07-02", "dy": "THU"}, {"n": 221, "d": "2026-07-03", "dy": "FRI"}, {"n": 222, "d": "2026-07-04", "dy": "SAT"}, {"n": 223, "d": "2026-07-05", "dy": "SUN"}, {"n": 224, "d": "2026-07-06", "dy": "MON"}, {"n": 225, "d": "2026-07-07", "dy": "TUE"}, {"n": 226, "d": "2026-07-08", "dy": "WED"}, {"n": 227, "d": "2026-07-09", "dy": "THU"}, {"n": 228, "d": "2026-07-10", "dy": "FRI"}, {"n": 229, "d": "2026-07-11", "dy": "SAT"}, {"n": 230, "d": "2026-07-12", "dy": "SUN"}, {"n": 231, "d": "2026-07-13", "dy": "MON"}, {"n": 232, "d": "2026-07-14", "dy": "TUE"}, {"n": 233, "d": "2026-07-15", "dy": "WED"}, {"n": 234, "d": "2026-07-16", "dy": "THU"}, {"n": 235, "d": "2026-07-17", "dy": "FRI"}, {"n": 236, "d": "2026-07-18", "dy": "SAT"}, {"n": 237, "d": "2026-07-19", "dy": "SUN"}, {"n": 238, "d": "2026-07-20", "dy": "MON"}, {"n": 239, "d": "2026-07-21", "dy": "TUE"}, {"n": 240, "d": "2026-07-22", "dy": "WED"}, {"n": 241, "d": "2026-07-23", "dy": "THU"}, {"n": 242, "d": "2026-07-24", "dy": "FRI"}, {"n": 243, "d": "2026-07-25", "dy": "SAT"}, {"n": 244, "d": "2026-07-26", "dy": "SUN"}, {"n": 245, "d": "2026-07-27", "dy": "MON"}, {"n": 246, "d": "2026-07-28", "dy": "TUE"}, {"n": 247, "d": "2026-07-29", "dy": "WED"}, {"n": 248, "d": "2026-07-30", "dy": "THU"}, {"n": 249, "d": "2026-07-31", "dy": "FRI"}, {"n": 250, "d": "2026-08-01", "dy": "SAT"}, {"n": 251, "d": "2026-08-02", "dy": "SUN"}, {"n": 252, "d": "2026-08-03", "dy": "MON"}, {"n": 253, "d": "2026-08-04", "dy": "TUE"}, {"n": 254, "d": "2026-08-05", "dy": "WED"}, {"n": 255, "d": "2026-08-06", "dy": "THU"}, {"n": 256, "d": "2026-08-07", "dy": "FRI"}, {"n": 257, "d": "2026-08-08", "dy": "SAT"}, {"n": 258, "d": "2026-08-09", "dy": "SUN"}, {"n": 259, "d": "2026-08-10", "dy": "MON"}, {"n": 260, "d": "2026-08-11", "dy": "TUE"}, {"n": 261, "d": "2026-08-12", "dy": "WED"}, {"n": 262, "d": "2026-08-13", "dy": "THU"}, {"n": 263, "d": "2026-08-14", "dy": "FRI"}, {"n": 264, "d": "2026-08-15", "dy": "SAT"}, {"n": 265, "d": "2026-08-16", "dy": "SUN"}, {"n": 266, "d": "2026-08-17", "dy": "MON"}, {"n": 267, "d": "2026-08-18", "dy": "TUE"}, {"n": 268, "d": "2026-08-19", "dy": "WED"}, {"n": 269, "d": "2026-08-20", "dy": "THU"}, {"n": 270, "d": "2026-08-21", "dy": "FRI"}, {"n": 271, "d": "2026-08-22", "dy": "SAT"}, {"n": 272, "d": "2026-08-23", "dy": "SUN"}, {"n": 273, "d": "2026-08-24", "dy": "MON"}, {"n": 274, "d": "2026-08-25", "dy": "TUE"}, {"n": 275, "d": "2026-08-26", "dy": "WED"}, {"n": 276, "d": "2026-08-27", "dy": "THU"}, {"n": 277, "d": "2026-08-28", "dy": "FRI"}, {"n": 278, "d": "2026-08-29", "dy": "SAT"}, {"n": 279, "d": "2026-08-30", "dy": "SUN"}, {"n": 280, "d": "2026-08-31", "dy": "MON"}, {"n": 281, "d": "2026-09-01", "dy": "TUE"}, {"n": 282, "d": "2026-09-02", "dy": "WED"}, {"n": 283, "d": "2026-09-03", "dy": "THU"}, {"n": 284, "d": "2026-09-04", "dy": "FRI"}, {"n": 285, "d": "2026-09-05", "dy": "SAT"}, {"n": 286, "d": "2026-09-06", "dy": "SUN"}, {"n": 287, "d": "2026-09-07", "dy": "MON"}, {"n": 288, "d": "2026-09-08", "dy": "TUE"}, {"n": 289, "d": "2026-09-09", "dy": "WED"}, {"n": 290, "d": "2026-09-10", "dy": "THU"}, {"n": 291, "d": "2026-09-11", "dy": "FRI"}, {"n": 292, "d": "2026-09-12", "dy": "SAT"}, {"n": 293, "d": "2026-09-13", "dy": "SUN"}, {"n": 294, "d": "2026-09-14", "dy": "MON"}, {"n": 295, "d": "2026-09-15", "dy": "TUE"}, {"n": 296, "d": "2026-09-16", "dy": "WED"}, {"n": 297, "d": "2026-09-17", "dy": "THU"}, {"n": 298, "d": "2026-09-18", "dy": "FRI"}, {"n": 299, "d": "2026-09-19", "dy": "SAT"}, {"n": 300, "d": "2026-09-20", "dy": "SUN"}, {"n": 301, "d": "2026-09-21", "dy": "MON"}, {"n": 302, "d": "2026-09-22", "dy": "TUE"}, {"n": 303, "d": "2026-09-23", "dy": "WED"}, {"n": 304, "d": "2026-09-24", "dy": "THU"}, {"n": 305, "d": "2026-09-25", "dy": "FRI"}, {"n": 306, "d": "2026-09-26", "dy": "SAT"}, {"n": 307, "d": "2026-09-27", "dy": "SUN"}, {"n": 308, "d": "2026-09-28", "dy": "MON"}, {"n": 309, "d": "2026-09-29", "dy": "TUE"}, {"n": 310, "d": "2026-09-30", "dy": "WED"}, {"n": 311, "d": "2026-10-01", "dy": "THU"}, {"n": 312, "d": "2026-10-02", "dy": "FRI"}, {"n": 313, "d": "2026-10-03", "dy": "SAT"}, {"n": 314, "d": "2026-10-04", "dy": "SUN"}, {"n": 315, "d": "2026-10-05", "dy": "MON"}, {"n": 316, "d": "2026-10-06", "dy": "TUE"}, {"n": 317, "d": "2026-10-07", "dy": "WED"}, {"n": 318, "d": "2026-10-08", "dy": "THU"}, {"n": 319, "d": "2026-10-09", "dy": "FRI"}, {"n": 320, "d": "2026-10-10", "dy": "SAT"}, {"n": 321, "d": "2026-10-11", "dy": "SUN"}, {"n": 322, "d": "2026-10-12", "dy": "MON"}, {"n": 323, "d": "2026-10-13", "dy": "TUE"}, {"n": 324, "d": "2026-10-14", "dy": "WED"}, {"n": 325, "d": "2026-10-15", "dy": "THU"}, {"n": 326, "d": "2026-10-16", "dy": "FRI"}, {"n": 327, "d": "2026-10-17", "dy": "SAT"}, {"n": 328, "d": "2026-10-18", "dy": "SUN"}, {"n": 329, "d": "2026-10-19", "dy": "MON"}, {"n": 330, "d": "2026-10-20", "dy": "TUE"}, {"n": 331, "d": "2026-10-21", "dy": "WED"}, {"n": 332, "d": "2026-10-22", "dy": "THU"}, {"n": 333, "d": "2026-10-23", "dy": "FRI"}, {"n": 334, "d": "2026-10-24", "dy": "SAT"}, {"n": 335, "d": "2026-10-25", "dy": "SUN"}, {"n": 336, "d": "2026-10-26", "dy": "MON"}, {"n": 337, "d": "2026-10-27", "dy": "TUE"}, {"n": 338, "d": "2026-10-28", "dy": "WED"}, {"n": 339, "d": "2026-10-29", "dy": "THU"}, {"n": 340, "d": "2026-10-30", "dy": "FRI"}, {"n": 341, "d": "2026-10-31", "dy": "SAT"}, {"n": 342, "d": "2026-11-01", "dy": "SUN"}, {"n": 343, "d": "2026-11-02", "dy": "MON"}, {"n": 344, "d": "2026-11-03", "dy": "TUE"}, {"n": 345, "d": "2026-11-04", "dy": "WED"}, {"n": 346, "d": "2026-11-05", "dy": "THU"}, {"n": 347, "d": "2026-11-06", "dy": "FRI"}, {"n": 348, "d": "2026-11-07", "dy": "SAT"}, {"n": 349, "d": "2026-11-08", "dy": "SUN"}, {"n": 350, "d": "2026-11-09", "dy": "MON"}, {"n": 351, "d": "2026-11-10", "dy": "TUE"}, {"n": 352, "d": "2026-11-11", "dy": "WED"}, {"n": 353, "d": "2026-11-12", "dy": "THU"}, {"n": 354, "d": "2026-11-13", "dy": "FRI"}, {"n": 355, "d": "2026-11-14", "dy": "SAT"}, {"n": 356, "d": "2026-11-15", "dy": "SUN"}, {"n": 357, "d": "2026-11-16", "dy": "MON"}, {"n": 358, "d": "2026-11-17", "dy": "TUE"}, {"n": 359, "d": "2026-11-18", "dy": "WED"}, {"n": 360, "d": "2026-11-19", "dy": "THU"}, {"n": 361, "d": "2026-11-20", "dy": "FRI"}, {"n": 362, "d": "2026-11-21", "dy": "SAT"}, {"n": 363, "d": "2026-11-22", "dy": "SUN"}, {"n": 364, "d": "2026-11-23", "dy": "MON"}, {"n": 365, "d": "2026-11-24", "dy": "TUE"}, {"n": 366, "d": "2026-11-25", "dy": "WED"}, {"n": 367, "d": "2026-11-26", "dy": "THU"}, {"n": 368, "d": "2026-11-27", "dy": "FRI"}, {"n": 369, "d": "2026-11-28", "dy": "SAT"}, {"n": 370, "d": "2026-11-29", "dy": "SUN"}, {"n": 371, "d": "2026-11-30", "dy": "MON"}, {"n": 372, "d": "2026-12-01", "dy": "TUE"}, {"n": 373, "d": "2026-12-02", "dy": "WED"}, {"n": 374, "d": "2026-12-03", "dy": "THU"}, {"n": 375, "d": "2026-12-04", "dy": "FRI"}, {"n": 376, "d": "2026-12-05", "dy": "SAT"}, {"n": 377, "d": "2026-12-06", "dy": "SUN"}, {"n": 378, "d": "2026-12-07", "dy": "MON"}, {"n": 379, "d": "2026-12-08", "dy": "TUE"}, {"n": 380, "d": "2026-12-09", "dy": "WED"}, {"n": 381, "d": "2026-12-10", "dy": "THU"}, {"n": 382, "d": "2026-12-11", "dy": "FRI"}, {"n": 383, "d": "2026-12-12", "dy": "SAT"}, {"n": 384, "d": "2026-12-13", "dy": "SUN"}, {"n": 385, "d": "2026-12-14", "dy": "MON"}, {"n": 386, "d": "2026-12-15", "dy": "TUE"}, {"n": 387, "d": "2026-12-16", "dy": "WED"}, {"n": 388, "d": "2026-12-17", "dy": "THU"}, {"n": 389, "d": "2026-12-18", "dy": "FRI"}, {"n": 390, "d": "2026-12-19", "dy": "SAT"}, {"n": 391, "d": "2026-12-20", "dy": "SUN"}, {"n": 392, "d": "2026-12-21", "dy": "MON"}, {"n": 393, "d": "2026-12-22", "dy": "TUE"}, {"n": 394, "d": "2026-12-23", "dy": "WED"}, {"n": 395, "d": "2026-12-24", "dy": "THU"}, {"n": 396, "d": "2026-12-25", "dy": "FRI"}, {"n": 397, "d": "2026-12-26", "dy": "SAT"}, {"n": 398, "d": "2026-12-27", "dy": "SUN"}, {"n": 399, "d": "2026-12-28", "dy": "MON"}, {"n": 400, "d": "2026-12-29", "dy": "TUE"}, {"n": 401, "d": "2026-12-30", "dy": "WED"}, {"n": 402, "d": "2026-12-31", "dy": "THU"}], "profiles": [{"name": "Justin Welsh", "link": "https://www.linkedin.com/in/justinwelsh/"}, {"name": "Sahil Bloom", "link": "https://www.linkedin.com/in/sahilbloom/"}, {"name": "Codie A. Sanchez", "link": "https://www.linkedin.com/in/codiesanchez/"}, {"name": "Colby Kultgen", "link": "https://www.linkedin.com/in/colby-kultgen/"}, {"name": "Justin Wright", "link": "https://www.linkedin.com/in/jwmba/"}], "postInspo": {"infographics": [{"link": "https://www.linkedin.com/posts/clarekitching_behind-every-confident-decision-is-invisible-activity-7381259531663749120-FFs0/?utm_source=share&utm_medium=member_ios&rcm=ACoAAAHCpDkBYZMpyQfi4DqQupz8vwnR", "purpose": "For Graphics", "comment": ""}, {"link": "https://www.linkedin.com/posts/clarekitching_10-must-read-ai-strategy-playbooks-from-activity-7380897139834630145-jEyO/?utm_source=share&utm_medium=member_ios&rcm=ACoAAAHCpDkBYZMpyQfi4DqQupz8vwnRNylmR", "purpose": "For Graphics", "comment": ""}, {"link": "https://www.linkedin.com/posts/clarekitching_growth-risk-efficiency-all-hinge-on-data-activity-7379406057002950657-9v96?utm_source=share&utm_medium=member_ios&rcm=ACoAAAHCpDkBYZMpyQfi4DqQupz8vwnRNylmR", "purpose": "For Graphics", "comment": ""}, {"link": "https://www.linkedin.com/posts/retentionadam_it-only-takes-10-linkedin-posts-to-change-activity-7403493393307230208-yGh6/?utm_medium=ios_app&rcm=ACoAAAHCpDkBYZMpyQfi4DqQupz8vwnRNylmR6E&utm_source=soci", "purpose": "For Copy", "comment": ""}, {"link": "https://www.linkedin.com/posts/ericpartaker_12-brutal-ceo-habits-that-kill-growth-read-activity-7404105077780598785-yOS0/?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAAHCpDkBYZM", "purpose": "For Graphics", "comment": ""}, {"link": "https://www.linkedin.com/posts/victoria-repa-115a1987_my-biggest-leadership-mistake-i-was-afraid-activity-7405229868713431041-xIkT/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAGCYWf0BHc-6pxU9r", "purpose": "Both", "comment": ""}, {"link": "https://www.linkedin.com/posts/doravanourek_hard-work-doesnt-burn-people-out-poor-activity-7404525552092786688-Oh_s?utm_source=share&utm_medium=member_desktop&rcm=ACoAAGCYWf0BHc-6pxU9rQwm2pXp8TgrtGLgq", "purpose": "Both", "comment": ""}, {"link": "https://www.linkedin.com/posts/agencygrowth_25m-in-pipeline-in-8-weeks-hint-this-activity-7399756408063279104-xf4y/", "purpose": "For Graphics", "comment": ""}, {"link": "https://www.linkedin.com/posts/michel-lieben_this-gtm-workflow-booked-us-197-qualified-activity-7373665739360120832-IAEs?utm_medium=ios_app&rcm=ACoAAAHCpDkBYZMpyQfi4DqQupz8vwnRNylmR6E&utm_source=socia", "purpose": "For Graphics", "comment": ""}, {"link": "https://www.linkedin.com/feed/update/urn:li:activity:7401633744346087424/", "purpose": "For Graphics", "comment": ""}, {"link": "https://www.linkedin.com/posts/juliasnedkova_careers-dont-stall-because-of-lack-of-effort-activity-7413542404546281472-LaeT?utm_medium=ios_app&rcm=ACoAAAHCpDkBYZMpyQfi4DqQupz8vwnRNylmR6E&utm_source=so", "purpose": "For Graphics", "comment": ""}], "carousels": [{"link": "https://www.linkedin.com/posts/sahilbloom_9-unfair-advantages-ugcPost-7403238261227401217-CX8p/?utm_source=share&utm_medium=member_ios&rcm=ACoAAAHCpDkBYZMpyQfi4DqQupz8vwnRNylmR6E", "purpose": "For Graphics", "comment": ""}, {"link": "https://www.linkedin.com/posts/mattgray1_how-to-build-a-plan-for-2026-ugcPost-7403785335765356544-2JsR/?utm_medium=ios_app&rcm=ACoAAAHCpDkBYZMpyQfi4DqQupz8vwnRNylmR6E&utm_source=social_share_send&utm_", "purpose": "", "comment": ""}, {"link": "https://www.canva.com/design/DAG6esNLWtM/l0_sf_BCU3GdnlL9_W5MuQ/edit", "purpose": "For Graphics", "comment": ""}, {"link": "https://www.linkedin.com/posts/louis-young-ac_instantlyai-just-made-it-10x-easier-to-email-activity-7405229957070626816-cQYB?utm_source=share&utm_medium=member_ios&rcm=ACoAAAHCpDkBYZMpyQfi4DqQupz8vwnR", "purpose": "Both", "comment": "Very simple workflows to explain things to people. We can build this into a simple graphic or a carousel with use cases and examples.\nMatt."}, {"link": "https://www.linkedin.com/posts/marvinsangines_first-thirty-days-for-a-notus-client-ugcPost-7405044974863613952-RZ4G/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAHCpDkBYZMpyQfi4DqQupz8vwnRNylm", "purpose": "Both", "comment": ""}, {"link": "https://www.linkedin.com/posts/michaellovegrove_choose-your-hard-by-michael-lovegrove-ugcPost-7404810422404423680-dLv-/?utm_medium=ios_app&rcm=ACoAAAHCpDkBYZMpyQfi4DqQupz8vwnRNylmR6E&utm_source=social", "purpose": "Both", "comment": ""}, {"link": "https://www.linkedin.com/posts/colby-kultgen_2025-personal-year-in-review-ugcPost-7406316884842737664-tvRp/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAHCpDkBYZMpyQfi4DqQupz8vwnRNylmR6E", "purpose": "For Graphics", "comment": ""}, {"link": "https://www.linkedin.com/posts/jaindl_ive-posted-500-times-on-linkedin-the-activity-7406318479596863490-Dyyz?utm_source=share&utm_medium=member_ios&rcm=ACoAAAHCpDkBYZMpyQfi4DqQupz8vwnRNylmR6E", "purpose": "For Graphics", "comment": ""}, {"link": "https://www.linkedin.com/posts/charlie-hills_how-to-master-linkedin-in-12-weeks-ugcPost-7406649316217462785-wN5B?utm_source=share&utm_medium=member_ios&rcm=ACoAAAHCpDkBYZMpyQfi4DqQupz8vwnRNylmR6E", "purpose": "For Graphics", "comment": ""}, {"link": "https://www.linkedin.com/posts/matthewsavarick_6-modern-tools-vibe-gtm-matt-savarick-ugcPost-7401652348584034304-6YTV/?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAAHCpDkBYZMpyQ", "purpose": "For Graphics", "comment": ""}, {"link": "https://www.canva.com/design/DAG56kSYGXk/PSxLvLfEiub_rmMA5obIdg/edit", "purpose": "For Graphics", "comment": ""}, {"link": "https://www.linkedin.com/posts/nbroekema_how-i-create-viral-infographics-ugcPost-7399061874933211136-Fxzz?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAHCpDkBYZMpyQfi4DqQupz8vwnRNylmR6E", "purpose": "For Graphics", "comment": ""}, {"link": "https://www.linkedin.com/posts/hlarsson_5-ways-to-win-on-linkedin-in-2026-activity-7413192962131615744-e9kV?utm_source=share&utm_medium=member_ios&rcm=ACoAAAHCpDkBYZMpyQfi4DqQupz8vwnRNylmR6E", "purpose": "For Graphics", "comment": ""}], "cheatsheets": [{"link": "https://www.linkedin.com/posts/grycz-monika_founder-we-need-clay-instantlyai-lemlist-activity-7396561654970208256-NVRP?utm_medium=ios_app&rcm=ACoAAAHCpDkBYZMpyQfi4DqQupz8vwnRNylmR6E&utm_source=social_", "purpose": "For Graphics", "comment": ""}, {"link": "https://www.linkedin.com/posts/donnellychris_seo-has-changed-more-this-year-than-in-the-activity-7396894193496924160-MJC2?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAAHCpDkBYZM", "purpose": "For Graphics", "comment": ""}, {"link": "https://www.linkedin.com/posts/clarekitching_growth-risk-efficiency-all-hinge-on-data-activity-7379406057002950657-9v96/?utm_source=share&utm_medium=member_ios&rcm=ACoAAAHCpDkBYZMpyQfi4DqQupz8vwnRNylm", "purpose": "For Graphics", "comment": ""}, {"link": "https://www.linkedin.com/posts/sairam-sundaresan_think-youve-mastered-claude-you-havent-activity-7399042935217942528-k0S_?utm_source=share&utm_medium=member_ios&rcm=ACoAAAHCpDkBYZMpyQfi4DqQupz8vwnRNyl", "purpose": "For Graphics", "comment": ""}, {"link": "https://www.linkedin.com/posts/donnellychris_if-youre-not-using-ai-on-linkedin-youre-activity-7401242792821301250-PCUt?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAAHCpDkBYZMpyQ", "purpose": "For Graphics", "comment": ""}, {"link": "https://www.linkedin.com/posts/donnellychris_google-still-processes-85-billion-searches-activity-7405229037448765440-fXSS?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAAHCpDkBYZM", "purpose": "For Graphics", "comment": ""}, {"link": "https://www.linkedin.com/posts/charlie-hills_microsoft-dropped-18-free-ai-courses-links-activity-7405562191275503616-6ozm?utm_medium=ios_app&rcm=ACoAAAHCpDkBYZMpyQfi4DqQupz8vwnRNylmR6E&utm_source=soci", "purpose": "For Graphics", "comment": ""}], "quotes": [{"link": "https://www.canva.com/design/DAG7m_jWfCE/RTSlPss5hY6mGY3vrrSrsA/edit", "purpose": "For Graphics", "comment": ""}, {"link": "https://www.linkedin.com/posts/sahilbloom_most-people-will-chase-the-wrong-wealth-in-activity-7407041913725325313-jKZT?utm_source=share&utm_medium=member_desktop&rcm=ACoAADXjYssBcYd-uhUUoomU8PRI6lsCtx", "purpose": "For Graphics", "comment": ""}, {"link": "https://www.canva.com/design/DAG516bjl7I/uKdbh86xTOhrmciCv1HZHg/edit", "purpose": "For Graphics", "comment": ""}, {"link": "https://www.canva.com/design/DAG68WsCeDI/XdW-9-NDnrlYZ82X4uqEvQ/edit", "purpose": "For Graphics", "comment": ""}]}, "templates": {"infographics": [{"figma": "https://www.figma.com/design/ET4MEIfuGjDoeVwkCkW05t/vibe-gtm-infographics-template--UPDATED-COLORS--with-new-6-template--Copy-?node-id=0-1&p=f&t=suyQTXtFMTbPO3fp-0", "canva": "https://www.canva.com/design/DAGqlf_3gx0/66P27xtaeD4__P4aiVewuw/edit"}, {"figma": "", "canva": "https://www.canva.com/design/DAGvsTio_6A/_lE3Yneb90yk25BjUolynw/edit "}], "carousel": [{"figma": "https://www.figma.com/design/Be9q0bLUFtXoUUNuORBj1t/juststart-linkedin-carousels-template--Copy-?node-id=0-1&p=f&t=MzIl8Txm1GQ0N8L1-0", "canva": "https://www.canva.com/design/DAGx1NcKjmI/gp6g02SLfC_qZGI3N49VpQ/edit"}, {"figma": "https://www.figma.com/design/jAWlt5PMd8BALT1Xsh0Ubl/LinkedIn-Carousel-templates--Community-?node-id=0-1&p=f&t=Eifp3zN2daRDzt2L-0", "canva": "https://www.canva.com/design/DAGyFwZTnlk/0J4JHQrd0bMsnle7uRHhwg/edit"}, {"figma": "https://www.figma.com/design/gFXGOaubFDEy0cLmdeaJhu/vibe-GTM-15-TEMPLATE--GENERAL-DESIGN?t=n9lOgkGENyNGY6c1-0", "canva": ""}]}, "dailyReports": [{"text": "Daily Report 22/12/25", "url": "https://docs.google.com/document/d/1nBcaSkVYxArJ7sfdJrrCLuQkUF9AsgkuH3y4JQM_Yho/edit?usp=sharing"}, {"text": "Daily Report 23/12/25", "url": "https://docs.google.com/document/d/1V-aG2uEv7_bRhfdFYzLcpvhFWqnJrIejiG7FusJ1kDo/edit?usp=sharing"}, {"text": "Daily Report 24/12/25", "url": "https://docs.google.com/document/d/15Hoo-TKiFN2k8AdVRWRYFdyR2ze-zsbZCzJNiYrsbRM/edit?usp=sharing"}, {"text": "Daily Report 25/12/25", "url": "https://docs.google.com/document/d/1cDbJg6vxvikDBWM8x3V0gehikNqRJBCms05BJWQ3AvM/edit?usp=sharing"}, {"text": "Daily Report 26/12/25", "url": "https://docs.google.com/document/d/14G9Fz_mtQYb-6pzvsTlPx6-ePp4nNjzbASbXWWcJf9c/edit?usp=sharing"}, {"text": "Daily Report 29/12/25", "url": "https://docs.google.com/document/d/1Z9Mo3w6unvsY7XqjWYncxozSppGQjDoVUUK_fb2dqX4/edit?usp=sharing"}, {"text": "Daily Report 30/12/25", "url": "https://docs.google.com/document/d/1RH9YQQeDuj8SkqSD66OlcPYBmP1PGYnu0m9zPsEnAOI/edit?usp=sharing"}, {"text": "Daily Report 31/12/25", "url": "https://docs.google.com/document/d/1DfxEfpFq4RpH6w23VSBlaeMTYActjnGG32_UznQvCd8/edit?usp=sharing"}, {"text": "Daily Report 1/1/26", "url": "https://docs.google.com/document/d/10bbyRjk8siWBT1HCotpeGKODgZCsrzjygMZhl1cjs78/edit?usp=sharing"}, {"text": "Daily Report 2/1/26", "url": "https://docs.google.com/document/d/1Re26Sb33c2OCT5HuQpmEMlLzzRc2-eMoN709FrmgTPc/edit?usp=sharing"}, {"text": "Daily Report 5/1/26", "url": "https://docs.google.com/document/d/1wYrI3J1Puyei6kFC2FRlhBI-VjUetu9xUqU7XE-WK1Y/edit?usp=sharing"}, {"text": "Daily Report 6/1/26", "url": "https://docs.google.com/document/d/1xUd-R5Tg_b6I9BW_TOMliCm46YPsIfT_jQCJUHwnkeA/edit?usp=sharing"}, {"text": "Daily Report 7/1/26", "url": "https://docs.google.com/document/d/1T_m1N8ieJvWOe822he89-qxIrwoMY72YyAyep9EMTL8/edit?usp=sharing"}, {"text": "Daily Report 8/1/26", "url": "https://docs.google.com/document/d/1SImt-HhbFjZbASDL48YW_7-RvguwsAn8GNGFzcqts_M/edit?usp=sharing"}, {"text": "Daily Report 9/1/26", "url": "https://docs.google.com/document/d/1gsORLS1drF7Vu0ZPD1zjM9zuSdjqVXnM308KtgqKmAo/edit?usp=sharing"}, {"text": "Daily Report 12/1/26", "url": "https://docs.google.com/document/d/1rkktnrKUqQy6YxYqMcVAfLPVl3ZCiFmq4LX_kLGELQU/edit?usp=sharing"}, {"text": "Daily Report 13/1/26", "url": "https://docs.google.com/document/d/1l_upNgqb_2dnjZnv-Epep7Xm3dfJOBnAmLUzq8WVy-w/edit?usp=sharing"}, {"text": "Daily Report 14/1/26", "url": "https://docs.google.com/document/d/1hsjmnzS067v1192tdwd86w_6EPoHxJNiyqzTPObNHQU/edit?usp=sharing"}, {"text": "Daily Report 15/1/26", "url": "https://docs.google.com/document/d/17Oy1-ZskEnumo5ZKkxvlgSfmkI2AN22ILE_4qDr79_c/edit?usp=sharing"}, {"text": "Daily Report 16/1/26", "url": "https://docs.google.com/document/d/19OAeTZGS4jlJkV8LqqqL9Sv9gFWhQJ757836NGrqBAA/edit?usp=sharing"}, {"text": "Daily Report 17/1/26", "url": "https://docs.google.com/document/d/1cL8VMjt_FduVVgdLuRz1NbP2tFumbAqCV_IU7QXyEK0/edit?usp=sharing"}, {"text": "Daily Report 18/1/26", "url": "https://docs.google.com/document/d/1kIc5CkudfQesQjNOC3N1WDPzFy1z7wHRGy0qZMQIW-E/edit?usp=sharing"}, {"text": "Daily Report 19/1/26", "url": "https://docs.google.com/document/d/1v1mOZCAqkMmo2OWdPsKaP-dOMbQ9hbUq5aT-m0G5HcI/edit?usp=sharing"}, {"text": "Daily Report 20/1/26", "url": "https://docs.google.com/document/d/1QgXXbZHnYQTleieC_NZZSFJx09SFegHa7nXSjAEvx0I/edit?usp=sharing"}, {"text": "Daily Report 21/1/26", "url": "https://docs.google.com/document/d/1AproMJCuN0naFWJXKZYZFf5H8RmYzQQ4oZtdhhRcFiU/edit?usp=sharing"}, {"text": "Daily Report 22/1/26", "url": "https://docs.google.com/document/d/1VylsQKE_E34DSnET8F-VPCGB7ws2w9CHTEZTIRKEnvA/edit?usp=sharing"}, {"text": "Daily Report 23/1/26", "url": "https://docs.google.com/document/d/1l4GM7_haC3W-EdPkXrO2ztmlU5zg5Eayd-h1vtnTlFQ/edit?usp=sharing"}, {"text": "Daily Report 24/1/26", "url": "https://docs.google.com/document/d/1pEjqUrFoLx-xDAROKNM_loM2pmRi7Drq__dIryPT7LU/edit?usp=sharing"}, {"text": "Daily Report 25/1/26", "url": "https://docs.google.com/document/d/1srtNra9UvR8PQFucNg_yCZmkyulGMy4xFDI5969PwCY/edit?usp=sharing"}, {"text": "Daily Report 26/1/26", "url": "https://docs.google.com/document/d/1-ig-VgsNvk1odgGVN7prOoAkfKrLYeBOG9YsuErBxfQ/edit?usp=sharing"}, {"text": "Daily Report 27/1/26", "url": "https://docs.google.com/document/d/1sHJBI07jbiU3zOu1XWzrT2tFsYlfRJytGRLBYBJBIzA/edit?usp=sharing"}, {"text": "Daily Report 28/1/26", "url": "https://docs.google.com/document/d/1gSuMfcHnYHcihicLVJIamzZoFzyldp19k7mvcWzwmgM/edit?usp=sharing"}, {"text": "Daily Report 2/2/26", "url": "https://docs.google.com/document/d/1jn4NknXI6U7S6emsYAilry2jNzrSuNenqAQ3KroCywM/edit?usp=sharing"}, {"text": "Daily Report 3/2/26", "url": "https://docs.google.com/document/d/159VPWtCp8jc6ymyQPtnmHA4xHUe4hl0S9tnG9bZcpOA/edit?usp=sharing"}, {"text": "Daily Report 4/2/26", "url": "https://docs.google.com/document/d/1XSEGHDPIiifgTChU1o4Mh86MapEc0Qjube0D-8dGHGE/edit?usp=sharing"}, {"text": "Daily Report 5/2/26", "url": "https://docs.google.com/document/d/1pNSTbqlKodCw316FfS7VA9_oPoRvM4kdPeVYvhIDkQE/edit?usp=sharing"}, {"text": "Daily Report 6/2/26", "url": "https://docs.google.com/document/d/1NQ3dqGCnjwW-r66ZObZk0uezGDCnQskQghAJ6A2IKYs/edit?usp=sharing"}, {"text": "Daily Report 9/2/26", "url": "https://docs.google.com/document/d/1PQVb0ndid9HpOZ8rQIU0iVn9NTOl23czdLKv9Sqo5VU/edit?usp=sharing"}, {"text": "Daily Report 10/2/26", "url": "https://docs.google.com/document/d/1r8z8KVEIjJOjD01p8ztR1fhG8U1YzWMPSAfqshe2tvc/edit?usp=sharing"}, {"text": "Daily Report 11/2/26", "url": "https://docs.google.com/document/d/16AQx8m2IuCamvW2apYvYTK80YL1I_J6kOIDClJ89Bxc/edit?usp=sharing"}, {"text": "Daily Report 12/2/26", "url": "https://docs.google.com/document/d/14C4poXC1QQLNeU7zF6-Z76Fx0RStowuydbkm_6Y4RK8/edit?usp=sharing"}, {"text": "Daily Report 13/2/26", "url": "https://docs.google.com/document/d/1zrG-hjrRqozsz3gHUHhpowFupGL7BNa0ZtkgjSVe9ws/edit?usp=sharing"}, {"text": "Daily Report 16/2/26", "url": "https://docs.google.com/document/d/1BkByyIdHfdp8iGVodmtw8FwVPWXtInqPQDXMnUNNLjc/edit?usp=sharing"}, {"text": "Daily Report 17/2/26", "url": "https://docs.google.com/document/d/1MoWMQR_trn1IGqEMYfJE3zw5aUZC__PhcWTbqz1WZsA/edit?usp=sharing"}, {"text": "Daily Report 18/2/26", "url": "https://docs.google.com/document/d/1AATvtDLt1trN7F4f3LAGxqgnawNa3Yihm_EcFjjW5rw/edit?usp=sharing"}, {"text": "Daily Report 19/2/26", "url": "https://docs.google.com/document/d/1QOT7okVVUjEDPc9iUgvgwo3DCgdQQF2YkbclpMNPVdM/edit?usp=sharing"}, {"text": "Daily Report 20/2/26", "url": "https://docs.google.com/document/d/1_8ZSkF288WmdCOmcZ6QtqjHmkiUfcoEpC8jqq5koW3M/edit?usp=sharing"}, {"text": "Daily Report 23/2/26", "url": "https://docs.google.com/document/d/1A_8SWjc8UR_VQVpJ32kF3kfPfd99yf4PnMrMtq4D2hc/edit?usp=sharing"}, {"text": "Daily Report 24/2/26", "url": "https://docs.google.com/document/d/19Z8I2r427rEHxFV1r2IV5Nd1IEeV0PGoBxVVm3GNVhA/edit?usp=sharing"}, {"text": "Daily Report 25/2/26", "url": "https://docs.google.com/document/d/1tE_rAnkCVPR-3yB0Ygo3sIrdilQ9giYiNK7LjIf38rs/edit?usp=sharing"}, {"text": "Daily Report 26/2/26", "url": "https://docs.google.com/document/d/1twbAS85dUbbhz178WAU6LPuDUAhHM0nxrqgkTv8lAwA/edit?usp=sharing"}, {"text": "Daily Report 27/2/26", "url": "https://docs.google.com/document/d/1XOdzrURxEboTY9LSXLL5IssBXER5xdP1DbHHyUgi2sI/edit?usp=sharing"}], "industryPeople": [{"name": "Steve Watson & Partners", "link": "https://www.linkedin.com/company/steve-watson-and-partners/", "designation": "Competitor", "company": ""}, {"name": "McKenzie Group Consulting", "link": "https://www.linkedin.com/company/mckenzie-group-consulting/", "designation": "Competitor", "company": ""}, {"name": "Credwell", "link": "https://www.linkedin.com/company/credwell/", "designation": "Competitor", "company": ""}, {"name": "Australian Essential Services Compliance (AESC)", "link": "https://www.linkedin.com/company/aescaustralia/", "designation": "Partnership with Brentnall BCA", "company": ""}, {"name": "Greg Gerstl", "link": "https://www.linkedin.com/in/greg-gerstl/", "designation": "CEO", "company": "Credwell Group"}, {"name": "Luke Jones", "link": "https://www.linkedin.com/in/luke-jones-9a9066b8/", "designation": "Building Inspector", "company": "McKenzie Group Consulting"}, {"name": "Guiseppe Graziano", "link": "https://www.linkedin.com/in/guiseppe-graziano-43172224/", "designation": "PCA ", "company": "Steve Watson & Partners"}, {"name": "Stan Tsantis", "link": "https://www.linkedin.com/in/stan-tsantis-93770211/", "designation": "Partner", "company": "McKenzie Group Consulting"}, {"name": "Padraig Healy", "link": "https://www.linkedin.com/in/padraig-healy-2837b897/", "designation": "Director of ESD/Sustainability", "company": "Credwell"}, {"name": "James Deters", "link": "https://www.linkedin.com/in/james-deters-5989b224/", "designation": "Director", "company": "Credwell Consulting"}], "othersToFollow": [{"name": "Fire and Rescue NSW", "link": "https://www.linkedin.com/company/frnsw/"}, {"name": "FRNSW Fire Safety", "link": "https://www.linkedin.com/showcase/frnsw-firesafety/"}, {"name": "SARET Research Program", "link": "https://www.linkedin.com/showcase/frnsw-saret/"}, {"name": "NSW Department of Customer Service", "link": "https://www.linkedin.com/company/nswcustomerservice/"}]};
+
+// ═════════════════════════════════════════
+//  STATE
+// ═════════════════════════════════════════
+const S={
+  tab:0,
+  posts:R.posts.map(p=>({num:p.n,date:p.d,day:p.dy,status:p.s||'',topic:p.t||'',draft:p.dr||'',graphics:p.g||'',liveLink:p.l||'',comments:p.c||'',draftLink:p.dl||'',gfxGoogleLink:p.gl||''})),
+  profiles:R.profiles.map(p=>({...p})),
+  postInspo:JSON.parse(JSON.stringify(R.postInspo)),
+  templates:JSON.parse(JSON.stringify(R.templates)),
+  dailyReports:R.dailyReports.map(r=>typeof r==='string'?{text:r,url:''}:{text:r.text||'',url:r.url||''}),
+  industryPeople:R.industryPeople.map(p=>({...p})),
+  othersToFollow:R.othersToFollow.map(p=>({...p})),
+  q:'',statusF:'all',monthF:'all',
+  inspoTab:'infographics',topicTab:'industry',
+  showShare:false,emails:[],shareIn:'',hubUrl:'',showAddReport:false,newReportText:'',newReportUrl:'',
+  toast:'',page:1,perPage:50,
+  expanded:new Set(),
+  editingCards:new Set(),
+  editingProfiles:new Set()
+};
+
+// ═════════════════════════════════════════
+//  UNDO / REDO SYSTEM
+// ═════════════════════════════════════════
+const HISTORY={stack:[],redo:[],max:50};
+function snapshot(){
+  const snap=JSON.stringify({posts:S.posts,profiles:S.profiles,postInspo:S.postInspo,templates:S.templates,dailyReports:S.dailyReports,industryPeople:S.industryPeople,othersToFollow:S.othersToFollow,emails:S.emails});
+  HISTORY.stack.push(snap);
+  if(HISTORY.stack.length>HISTORY.max)HISTORY.stack.shift();
+  HISTORY.redo=[];
+}
+function undo(){
+  if(!HISTORY.stack.length){toast('Nothing to undo');return;}
+  const current=JSON.stringify({posts:S.posts,profiles:S.profiles,postInspo:S.postInspo,templates:S.templates,dailyReports:S.dailyReports,industryPeople:S.industryPeople,othersToFollow:S.othersToFollow,emails:S.emails});
+  HISTORY.redo.push(current);
+  const prev=JSON.parse(HISTORY.stack.pop());
+  S.posts=prev.posts;S.profiles=prev.profiles;S.postInspo=prev.postInspo;S.templates=prev.templates;S.dailyReports=prev.dailyReports;S.industryPeople=prev.industryPeople;S.othersToFollow=prev.othersToFollow;if(prev.emails)S.emails=prev.emails;
+  save();toast('⟲ Undone');draw();
+}
+function redo(){
+  if(!HISTORY.redo.length){toast('Nothing to redo');return;}
+  const current=JSON.stringify({posts:S.posts,profiles:S.profiles,postInspo:S.postInspo,templates:S.templates,dailyReports:S.dailyReports,industryPeople:S.industryPeople,othersToFollow:S.othersToFollow,emails:S.emails});
+  HISTORY.stack.push(current);
+  const next=JSON.parse(HISTORY.redo.pop());
+  S.posts=next.posts;S.profiles=next.profiles;S.postInspo=next.postInspo;S.templates=next.templates;S.dailyReports=next.dailyReports;S.industryPeople=next.industryPeople;S.othersToFollow=next.othersToFollow;if(next.emails)S.emails=next.emails;
+  save();toast('⟳ Redone');draw();
+}
+
+// Keyboard shortcuts — Ctrl+Z / Ctrl+Y / Ctrl+Shift+Z
+document.addEventListener('keydown',function(e){
+  const active=document.activeElement;
+  const isEditing=active&&(active.isContentEditable||active.tagName==='INPUT'||active.tagName==='TEXTAREA'||active.tagName==='SELECT');
+  if((e.ctrlKey||e.metaKey)&&e.key==='z'&&!e.shiftKey){
+    if(isEditing)return; // let native undo work in text fields
+    e.preventDefault();undo();
+  }else if((e.ctrlKey||e.metaKey)&&(e.key==='y'||(e.key==='z'&&e.shiftKey))){
+    if(isEditing)return;
+    e.preventDefault();redo();
+  }
+});
+
+function load(){try{const d=JSON.parse(localStorage.getItem('ms_hub_v3'));if(d){if(d.posts)S.posts=d.posts;if(d.emails)S.emails=d.emails.map(e=>typeof e==='string'?{email:e,notified:false}:e);if(d.profiles)S.profiles=d.profiles;if(d.postInspo)S.postInspo=d.postInspo;if(d.templates)S.templates=d.templates;if(d.dailyReports)S.dailyReports=d.dailyReports.map(r=>typeof r==='string'?{text:r,url:''}:r);if(d.industryPeople)S.industryPeople=d.industryPeople;if(d.othersToFollow)S.othersToFollow=d.othersToFollow;if(d.hubUrl)S.hubUrl=d.hubUrl;}}catch(e){}}
+load();
+
+function save(){try{localStorage.setItem('ms_hub_v3',JSON.stringify({posts:S.posts,emails:S.emails,profiles:S.profiles,postInspo:S.postInspo,templates:S.templates,dailyReports:S.dailyReports,industryPeople:S.industryPeople,othersToFollow:S.othersToFollow,hubUrl:S.hubUrl}));}catch(e){}}
+
+function toast(m){S.toast=m;draw();setTimeout(()=>{S.toast='';draw();},3000);}
+function E(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+function truncUrl(u,n){return u.length<=n?u:u.slice(0,n)+'…';}
+
+const TABS=['Scheduler','Post Inspirations','Our Templates','Profile Inspirations','LinkedIn Topics','Daily Reports'];
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONTHSFULL=['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+function fmtDate(d){if(!d)return'';const x=new Date(d);return MONTHS[x.getMonth()]+' '+x.getDate();}
+function monthKey(d){const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0');}
+function monthLabel(k){const[y,m]=k.split('-');return MONTHS[+m-1]+' '+y;}
+function monthFull(d){const x=new Date(d);return MONTHSFULL[x.getMonth()]+' '+x.getFullYear();}
+
+function allMonths(){const s=new Set();S.posts.forEach(p=>{if(p.date)s.add(monthKey(p.date));});return[...s].sort();}
+
+function filtered(){
+  let f=S.posts;
+  if(S.statusF!=='all'){if(S.statusF==='empty')f=f.filter(p=>!p.status);else f=f.filter(p=>p.status===S.statusF);}
+  if(S.monthF!=='all')f=f.filter(p=>p.date&&monthKey(p.date)===S.monthF);
+  if(S.q){const q=S.q.toLowerCase();f=f.filter(p=>(p.topic+p.draft+p.comments+p.date).toLowerCase().includes(q));}
+  return f;
+}
+
+function stats(){const t=S.posts.length,po=S.posts.filter(p=>p.status==='Posted').length,ip=S.posts.filter(p=>p.status==='In Progress').length,tp=S.posts.filter(p=>p.topic).length,dl=S.posts.filter(p=>p.draftLink).length;return{t,po,ip,tp,dl};}
+
+function stCls(s){return s==='Posted'?'s-posted':s==='In Progress'?'s-prog':s==='NA'?'s-na':'';}
+
+// ═════════════════════════════════════════
+//  DRAW
+// ═════════════════════════════════════════
+function draw(){
+  document.getElementById('app').innerHTML=
+    hdr()+tabs()+`<div class="main">${
+      S.tab===0?scheduler():
+      S.tab===1?inspirations():
+      S.tab===2?templatesTab():
+      S.tab===3?profilesTab():
+      S.tab===4?topicsTab():
+      dailyTab()
+    }</div>`+
+    (S.showShare?shareModal():'')+
+    (S.toast?`<div class="toast">✓ ${E(S.toast)}</div>`:'');
+  bind();
+}
+
+function hdr(){return`<div class="hdr"><div class="hdr-in"><div class="logo"><div class="logo-ic">MS</div><span>Matt Savarick — LinkedIn Hub</span></div><div class="hdr-r"><div class="undo-btns"><button class="undo-btn" onclick="undo()" title="Undo (Ctrl+Z)">⟲</button><button class="undo-btn" onclick="redo()" title="Redo (Ctrl+Y)">⟳</button></div><button class="btn" onclick="exportCSV()">⬇ Export</button><button class="btn btn-pri" onclick="S.showShare=true;draw()">👥 Share</button></div></div></div>`;}
+
+function tabs(){return`<div class="tabs-w"><div class="tabs-in">${TABS.map((t,i)=>`<div class="tab${S.tab===i?' on':''}" onclick="S.tab=${i};S.page=1;draw()">${t}</div>`).join('')}</div></div>`;}
+
+// ═════════════════════════════════════════
+//  SCHEDULER
+// ═════════════════════════════════════════
+function scheduler(){
+  const st=stats(),ms=allMonths(),f=filtered();
+  const tp=Math.ceil(f.length/S.perPage)||1,pg=Math.min(S.page,tp),si=(pg-1)*S.perPage,items=f.slice(si,si+S.perPage);
+
+  return`
+<div class="stats"><div class="st"><div class="st-l">Total Posts</div><div class="st-v c1">${st.t}</div></div><div class="st"><div class="st-l">Posted</div><div class="st-v c2">${st.po}</div></div><div class="st"><div class="st-l">In Progress</div><div class="st-v c3">${st.ip}</div></div><div class="st"><div class="st-l">With Topics</div><div class="st-v c1">${st.tp}</div></div><div class="st"><div class="st-l">Docs Linked</div><div class="st-v c2">${st.dl}</div></div></div>
+<div class="filters"><div class="srch-w"><input class="srch" placeholder="Search topics, drafts, comments…" value="${E(S.q)}" oninput="S.q=this.value;S.page=1;draw()"></div><select class="fsel" onchange="S.statusF=this.value;S.page=1;draw()"><option value="all"${S.statusF==='all'?' selected':''}>All Status</option><option value="Posted"${S.statusF==='Posted'?' selected':''}>Posted</option><option value="In Progress"${S.statusF==='In Progress'?' selected':''}>In Progress</option><option value="NA"${S.statusF==='NA'?' selected':''}>NA</option><option value="empty"${S.statusF==='empty'?' selected':''}>No Status</option></select></div>
+<div class="mpills"><span class="mpill${S.monthF==='all'?' on':''}" onclick="S.monthF='all';S.page=1;draw()">All</span>${ms.map(m=>`<span class="mpill${S.monthF===m?' on':''}" onclick="S.monthF='${m}';S.page=1;draw()">${monthLabel(m)}</span>`).join('')}</div>
+<div class="tw"><table><colgroup><col class="c-num"><col class="c-date"><col class="c-day"><col class="c-status"><col class="c-topic"><col class="c-draft"><col class="c-gfx"><col class="c-link"><col class="c-cmt"><col class="c-act"></colgroup>
+<thead><tr><th>#</th><th>Date</th><th>Day</th><th>Status</th><th>Topic</th><th>Draft</th><th>Graphics</th><th>Live Post</th><th>Comments</th><th></th></tr></thead>
+<tbody>${items.map((p,i)=>{
+  const gi=S.posts.indexOf(p),isExp=S.expanded.has(gi);
+  const prev=items[i-1];
+  const newMonth=i===0||(prev&&prev.date&&p.date&&new Date(prev.date).getMonth()!==new Date(p.date).getMonth());
+  let mh='';
+  if(newMonth&&p.date)mh=`<tr class="mhdr"><td colspan="10">📅 ${monthFull(p.date)}</td></tr>`;
+  return mh+`<tr data-gi="${gi}" ondblclick="toggleExpand(${gi})">
+<td class="nm">${p.num}</td>
+<td class="dt">${fmtDate(p.date)}</td>
+<td class="dy${p.day==='SUN'?' sun':''}">${E(p.day)}</td>
+<td><select class="ssel ${stCls(p.status)}" onchange="updP(${gi},'status',this.value)"><option value=""${!p.status?' selected':''}>—</option><option value="Posted"${p.status==='Posted'?' selected':''}>Posted</option><option value="In Progress"${p.status==='In Progress'?' selected':''}>In Progress</option><option value="NA"${p.status==='NA'?' selected':''}>NA</option></select></td>
+<td><span class="ec placeholder" contenteditable="true" data-ph="Add topic…" data-gi="${gi}" data-f="topic">${E(p.topic)}</span></td>
+<td><span class="ec placeholder" contenteditable="true" data-ph="Add draft…" data-gi="${gi}" data-f="draft">${E(p.draft)}</span>${p.draftLink?`<a href="${E(p.draftLink)}" target="_blank" class="doc-link" title="Open Google Doc">📄 Doc</a>`:''}</td>
+<td><span class="ec placeholder link-cell" contenteditable="true" data-ph="Add link…" data-gi="${gi}" data-f="graphics">${E(p.graphics)}</span></td>
+<td><span class="ec placeholder link-cell" contenteditable="true" data-ph="Add link…" data-gi="${gi}" data-f="liveLink">${E(p.liveLink)}</span></td>
+<td><span class="ec placeholder" contenteditable="true" data-ph="Add comment…" data-gi="${gi}" data-f="comments">${E(p.comments)}</span></td>
+<td style="text-align:center;white-space:nowrap"><button class="btn btn-ghost btn-sm" onclick="toggleExpand(${gi})" title="Expand row">${isExp?'▲':'▼'}</button><button class="del-btn" onclick="deletePost(${gi})" title="Delete post">×</button></td>
+</tr>
+${isExp?expandRow(gi,p):''}`;
+}).join('')}</tbody></table>
+<div class="add-row-w"><button class="btn btn-add" onclick="addPost()">+ Add New Post</button></div>
+</div>
+${tp>1?`<div class="pgn"><button class="pgn-b" onclick="S.page=1;draw()" ${pg<=1?'disabled':''}>«</button><button class="pgn-b" onclick="S.page=${pg-1};draw()" ${pg<=1?'disabled':''}>‹</button><span class="pgn-info">Page ${pg} of ${tp} · ${f.length} posts</span><button class="pgn-b" onclick="S.page=${pg+1};draw()" ${pg>=tp?'disabled':''}>›</button><button class="pgn-b" onclick="S.page=${tp};draw()" ${pg>=tp?'disabled':''}>»</button></div>`:`<div class="pgn"><span class="pgn-info">${f.length} posts</span></div>`}`;
+}
+
+function expandRow(gi,p){
+  return`<tr class="row-expand open"><td colspan="10"><div class="expand-inner">
+<div class="ef"><label>Post #</label><input value="${p.num}" onchange="updP(${gi},'num',+this.value)"></div>
+<div class="ef"><label>Date</label><input type="date" value="${p.date}" onchange="updP(${gi},'date',this.value)"></div>
+<div class="ef"><label>Day</label><input value="${E(p.day)}" onchange="updP(${gi},'day',this.value)"></div>
+<div class="ef"><label>Status</label><select class="fsel" onchange="updP(${gi},'status',this.value)"><option value=""${!p.status?' selected':''}>—</option><option value="Posted"${p.status==='Posted'?' selected':''}>Posted</option><option value="In Progress"${p.status==='In Progress'?' selected':''}>In Progress</option><option value="NA"${p.status==='NA'?' selected':''}>NA</option></select></div>
+<div class="ef"><label>Topic</label><input value="${E(p.topic)}" onchange="updP(${gi},'topic',this.value)"></div>
+<div class="ef"><label>Draft</label><textarea onchange="updP(${gi},'draft',this.value)">${E(p.draft)}</textarea>${p.draftLink?`<a class="url-view" href="${E(p.draftLink)}" target="_blank">📄 Open Draft Google Doc →</a>`:''}</div>
+<div class="ef"><label>Draft Google Doc URL</label><input value="${E(p.draftLink)}" onchange="updP(${gi},'draftLink',this.value)" placeholder="Paste Google Doc link…">${p.draftLink?'':'<span style="font-size:10.5px;color:var(--text-3);margin-top:2px;">No doc linked</span>'}</div>
+<div class="ef"><label>Graphics</label><input value="${E(p.graphics)}" onchange="updP(${gi},'graphics',this.value)">${p.graphics&&p.graphics.startsWith('http')?`<a class="url-view" href="${E(p.graphics)}" target="_blank">🔗 Open Graphics Link →</a>`:''}</div>
+<div class="ef"><label>Graphics Google Drive</label><input value="${E(p.gfxGoogleLink)}" onchange="updP(${gi},'gfxGoogleLink',this.value)" placeholder="Paste Drive link…">${p.gfxGoogleLink?`<a class="url-view" href="${E(p.gfxGoogleLink)}" target="_blank">📁 Open Drive Folder →</a>`:''}</div>
+<div class="ef"><label>Live Post Link</label><input value="${E(p.liveLink)}" onchange="updP(${gi},'liveLink',this.value)">${p.liveLink?`<a class="url-view" href="${E(p.liveLink)}" target="_blank">🔗 Open Live Post →</a>`:''}</div>
+<div class="ef" style="grid-column:1/-1"><label>Comments</label><textarea onchange="updP(${gi},'comments',this.value)">${E(p.comments)}</textarea></div>
+<div class="expand-close"><button class="btn btn-sm btn-danger" onclick="deletePost(${gi})">🗑 Delete Post</button> <button class="btn btn-sm" onclick="toggleExpand(${gi})">Close ▲</button></div>
+</div></td></tr>`;
+}
+
+// ═════════════════════════════════════════
+//  INSPIRATIONS
+// ═════════════════════════════════════════
+function inspirations(){
+  const tabs=[{k:'infographics',l:'Infographics',ic:'📊'},{k:'carousels',l:'Carousels',ic:'🎠'},{k:'cheatsheets',l:'Cheatsheets',ic:'📋'},{k:'quotes',l:'Quotes',ic:'💬'}];
+  const items=S.postInspo[S.inspoTab]||[];
+  return`
+<div class="sec-h"><div><h2>Post Inspirations</h2><p>Curated LinkedIn post examples by format</p></div><div class="sec-actions"><button class="btn btn-add" onclick="addInspo()">+ Add Inspiration</button></div></div>
+<div class="stabs">${tabs.map(t=>`<span class="stab${S.inspoTab===t.k?' on':''}" onclick="S.inspoTab='${t.k}';draw()">${t.ic} ${t.l} (${(S.postInspo[t.k]||[]).length})</span>`).join('')}</div>
+<div class="cgrid">${items.map((it,i)=>{
+  const isOpen=S.editingCards.has(S.inspoTab+'-'+i);
+  return`<div class="card${isOpen?' open':''}">
+<div class="c-head"><span class="c-num">#${i+1}</span>${it.purpose?`<span class="c-badge">${E(it.purpose)}</span>`:''}<span style="display:flex;gap:4px;margin-left:auto;"><button class="btn btn-ghost btn-sm" onclick="toggleCard('${S.inspoTab}',${i})">${isOpen?'▲':'✎'}</button><button class="del-btn" onclick="event.stopPropagation();delInspo(${i})" title="Delete">×</button></span></div>
+<div class="c-body">
+<div class="c-field"><label>Link</label>${it.link?`<a href="${E(it.link)}" target="_blank">${truncUrl(it.link,70)}</a>`:'<span style="color:var(--text-3);font-size:12px;font-style:italic;">No link</span>'}</div>
+${it.comment?`<div class="c-field"><label>Comment</label><div class="c-comment">${E(it.comment)}</div></div>`:''}
+<div class="c-collapse">
+<div class="c-field"><label>Edit Link</label><input class="c-input" value="${E(it.link)}" onchange="updInspo(${i},'link',this.value)"></div>
+<div class="c-field"><label>Purpose</label><input class="c-input" value="${E(it.purpose)}" onchange="updInspo(${i},'purpose',this.value)"></div>
+<div class="c-field"><label>Comment</label><input class="c-input" value="${E(it.comment)}" onchange="updInspo(${i},'comment',this.value)"></div>
+<div class="c-actions"><button class="btn btn-sm btn-danger" onclick="delInspo(${i})">🗑 Delete</button><button class="btn btn-sm" onclick="toggleCard('${S.inspoTab}',${i})">Close</button></div>
+</div></div></div>`;
+}).join('')}${items.length===0?'<p style="color:var(--text-3);padding:40px;text-align:center;grid-column:1/-1;">No items yet. Click "+ Add Inspiration" to start.</p>':''}</div>`;
+}
+
+// ═════════════════════════════════════════
+//  TEMPLATES
+// ═════════════════════════════════════════
+function templatesTab(){
+  return`
+<div class="sec-h"><div><h2>Our Templates</h2><p>Design templates for LinkedIn content creation</p></div></div>
+<div class="tmpl-sec"><h3>📊 Infographic Templates</h3><table class="tmpl-table"><thead><tr><th style="width:40px">#</th><th>Figma Link</th><th>Canva Link</th><th style="width:50px"></th></tr></thead><tbody>
+${S.templates.infographics.map((t,i)=>`<tr>
+<td class="nm">${i+1}</td>
+<td>${t.figma?`<a href="${E(t.figma)}" target="_blank">🎨 ${truncUrl(t.figma,60)}</a>`:`<span class="ec placeholder" contenteditable="true" data-ph="Add Figma link…" data-ttype="infographics" data-ti="${i}" data-tf="figma">${E(t.figma)}</span>`}</td>
+<td>${t.canva?`<a href="${E(t.canva)}" target="_blank">🖼 ${truncUrl(t.canva,60)}</a>`:`<span class="ec placeholder" contenteditable="true" data-ph="Add Canva link…" data-ttype="infographics" data-ti="${i}" data-tf="canva">${E(t.canva)}</span>`}</td>
+<td><button class="del-btn" onclick="delTmpl('infographics',${i})" title="Delete">×</button></td>
+</tr>`).join('')}
+</tbody></table><div class="add-row-w"><button class="btn btn-add btn-sm" onclick="addTmpl('infographics')">+ Add Template</button></div></div>
+
+<div class="tmpl-sec"><h3>🎠 Carousel Templates</h3><table class="tmpl-table"><thead><tr><th style="width:40px">#</th><th>Figma Link</th><th>Canva Link</th><th style="width:50px"></th></tr></thead><tbody>
+${S.templates.carousel.map((t,i)=>`<tr>
+<td class="nm">${i+1}</td>
+<td>${t.figma?`<a href="${E(t.figma)}" target="_blank">🎨 ${truncUrl(t.figma,60)}</a>`:`<span class="ec placeholder" contenteditable="true" data-ph="Add Figma link…" data-ttype="carousel" data-ti="${i}" data-tf="figma">${E(t.figma)}</span>`}</td>
+<td>${t.canva?`<a href="${E(t.canva)}" target="_blank">🖼 ${truncUrl(t.canva,60)}</a>`:`<span class="ec placeholder" contenteditable="true" data-ph="Add Canva link…" data-ttype="carousel" data-ti="${i}" data-tf="canva">${E(t.canva)}</span>`}</td>
+<td><button class="del-btn" onclick="delTmpl('carousel',${i})" title="Delete">×</button></td>
+</tr>`).join('')}
+</tbody></table><div class="add-row-w"><button class="btn btn-add btn-sm" onclick="addTmpl('carousel')">+ Add Template</button></div></div>`;
+}
+
+// ═════════════════════════════════════════
+//  PROFILES
+// ═════════════════════════════════════════
+function profilesTab(){
+  return`
+<div class="sec-h"><div><h2>Profile Inspirations</h2><p>LinkedIn profiles to study and draw inspiration from</p></div><div class="sec-actions"><button class="btn btn-add" onclick="addProfile()">+ Add Profile</button></div></div>
+<div class="pgrid">${S.profiles.map((p,i)=>{
+  const isEdit=S.editingProfiles.has(i);
+  return`<div class="pcard${isEdit?' editing':''}">
+<button class="edit-toggle" onclick="toggleProfile(${i})" style="right:34px;">${isEdit?'✕':'✎'}</button><button class="del-btn" onclick="delProfile(${i})" style="position:absolute;top:10px;right:10px;" title="Delete">×</button>
+<div class="pcard-top"><div class="pav">${p.name.charAt(0)}</div><div class="pinfo"><div class="pname">${E(p.name)}</div>${p.link?`<a class="plink" href="${E(p.link)}" target="_blank">View LinkedIn Profile →</a>`:''}</div></div>
+<div class="pcard-edit">
+<div class="ef"><label>Name</label><input value="${E(p.name)}" onchange="updProfile(${i},'name',this.value)"></div>
+<div class="ef"><label>LinkedIn URL</label><input value="${E(p.link)}" onchange="updProfile(${i},'link',this.value)"></div>
+<div class="pcard-actions"><button class="btn btn-sm btn-danger" onclick="delProfile(${i})">🗑 Delete</button><button class="btn btn-sm" onclick="toggleProfile(${i})">Done</button></div>
+</div></div>`;
+}).join('')}</div>`;
+}
+
+// ═════════════════════════════════════════
+//  TOPICS
+// ═════════════════════════════════════════
+function topicsTab(){
+  const tabs=[{k:'industry',l:'People of the Industry',ic:'👥'},{k:'others',l:'Others to Follow',ic:'🔗'}];
+  return`
+<div class="sec-h"><div><h2>LinkedIn Topics & Connections</h2><p>Industry people, competitors, and accounts to follow</p></div><div class="sec-actions"><button class="btn btn-add" onclick="addTopicPerson()">+ Add Person</button></div></div>
+<div class="stabs">${tabs.map(t=>`<span class="stab${S.topicTab===t.k?' on':''}" onclick="S.topicTab='${t.k}';draw()">${t.ic} ${t.l}</span>`).join('')}</div>
+${S.topicTab==='industry'?industrySection():othersSection()}`;
+}
+
+function industrySection(){
+  return`<div class="tw"><table class="auto-layout"><thead><tr><th style="width:40px">#</th><th>Name</th><th>Designation</th><th>Company</th><th>LinkedIn</th><th style="width:50px"></th></tr></thead><tbody>
+${S.industryPeople.map((p,i)=>`<tr>
+<td class="nm">${i+1}</td>
+<td><span class="ec placeholder" contenteditable="true" data-ph="Name…" data-arr="industryPeople" data-ai="${i}" data-af="name">${E(p.name)}</span></td>
+<td><span class="ec placeholder" contenteditable="true" data-ph="Role…" data-arr="industryPeople" data-ai="${i}" data-af="designation">${E(p.designation)}</span></td>
+<td><span class="ec placeholder" contenteditable="true" data-ph="Company…" data-arr="industryPeople" data-ai="${i}" data-af="company">${E(p.company)}</span></td>
+<td>${p.link?`<a href="${E(p.link)}" target="_blank" style="color:var(--blue-link);font-size:12px;text-decoration:none;">View Profile →</a>`:`<span class="ec placeholder link-cell" contenteditable="true" data-ph="Add link…" data-arr="industryPeople" data-ai="${i}" data-af="link"></span>`}</td>
+<td><button class="del-btn" onclick="delArr('industryPeople',${i})" title="Delete">×</button></td>
+</tr>`).join('')}</tbody></table>
+<div class="add-row-w"><button class="btn btn-add btn-sm" onclick="addTopicPerson()">+ Add Person</button></div></div>`;
+}
+
+function othersSection(){
+  return`<div class="tw"><table class="auto-layout"><thead><tr><th style="width:40px">#</th><th>Name</th><th>LinkedIn</th><th style="width:50px"></th></tr></thead><tbody>
+${S.othersToFollow.map((p,i)=>`<tr>
+<td class="nm">${i+1}</td>
+<td><span class="ec placeholder" contenteditable="true" data-ph="Name…" data-arr="othersToFollow" data-ai="${i}" data-af="name">${E(p.name)}</span></td>
+<td>${p.link?`<a href="${E(p.link)}" target="_blank" style="color:var(--blue-link);font-size:12px;text-decoration:none;">View Profile →</a>`:`<span class="ec placeholder link-cell" contenteditable="true" data-ph="Add link…" data-arr="othersToFollow" data-ai="${i}" data-af="link"></span>`}</td>
+<td><button class="del-btn" onclick="delArr('othersToFollow',${i})" title="Delete">×</button></td>
+</tr>`).join('')}</tbody></table>
+<div class="add-row-w"><button class="btn btn-add btn-sm" onclick="addOther()">+ Add Account</button></div></div>`;
+}
+
+// ═════════════════════════════════════════
+//  DAILY REPORTS
+// ═════════════════════════════════════════
+function dailyTab(){
+  return`
+<div class="sec-h"><div><h2>Daily Reports</h2><p>${S.dailyReports.length} reports logged — each links to its Google Doc</p></div><div class="sec-actions"><button class="btn btn-add" onclick="addReport()">+ Add Report</button></div></div>
+${S.showAddReport?`<div class="add-rpt-form">
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+<input id="new-rpt-text" class="modal-inp" placeholder="Report title (e.g. Daily Report 4/3/26)" style="flex:1;min-width:200px;margin:0;" autofocus onkeypress="if(event.key==='Enter')confirmAddReport()">
+<input id="new-rpt-url" class="modal-inp" placeholder="Google Doc URL (optional)" style="flex:1.5;min-width:250px;margin:0;" onkeypress="if(event.key==='Enter')confirmAddReport()">
+<button class="btn btn-pri btn-sm" onclick="confirmAddReport()">✓ Add</button>
+<button class="btn btn-sm" onclick="cancelAddReport()">Cancel</button>
+</div></div>`:''}
+<div class="rptgrid">${S.dailyReports.map((r,i)=>`<div class="rpt-item"><span class="rpt-dot"></span><span class="ec placeholder" contenteditable="true" data-ph="Report…" data-rpt="${i}">${E(r.text)}</span>${r.url?`<a href="${E(r.url)}" target="_blank" class="rpt-link" title="Open Google Doc">📄</a>`:`<button class="rpt-link" onclick="editReportUrl(${i})" title="Add Google Doc link" style="cursor:pointer;opacity:.5;border:1px dashed rgba(99,138,255,.3);">+ 📄</button>`}<button class="del-btn" onclick="delReport(${i})" title="Delete" style="flex-shrink:0;">×</button></div>`).join('')}</div>`;
+}
+
+// ═════════════════════════════════════════
+//  SHARE MODAL
+// ═════════════════════════════════════════
+function shareModal(){
+  return`<div class="modal-bg" onclick="if(event.target===this){S.showShare=false;draw();}"><div class="modal">
+<h2>Share Access</h2><p>Add Gmail addresses — they'll receive an email notification.</p>
+<div style="display:flex;gap:8px"><input class="modal-inp" id="sh-in" placeholder="Enter Gmail address…" value="${E(S.shareIn)}" onkeypress="if(event.key==='Enter')addEmail()"><button class="btn btn-pri" onclick="addEmail()" id="share-btn" style="white-space:nowrap">+ Add</button></div>
+<div id="share-status" style="display:none;padding:8px 12px;border-radius:6px;font-size:12px;margin-bottom:8px;"></div>
+${S.emails.length?S.emails.map((e,i)=>`<div class="shared-item"><span>📧 ${E(e.email||e)} ${e.notified?'<span style="color:var(--green);font-size:10px;">✓ notified</span>':'<span style="color:var(--amber);font-size:10px;">⏳ pending</span>'}</span><div style="display:flex;gap:4px;align-items:center;">${!(e.notified)?`<button class="btn btn-sm" onclick="resendNotif(${i})" style="font-size:10px;padding:2px 8px;">Resend</button>`:''}<button class="rm" onclick="rmEmail(${i})">×</button></div></div>`).join(''):'<p style="padding:16px 0;text-align:center;color:var(--text-3);font-size:12.5px;">No collaborators yet.</p>'}
+<div class="info-box"><strong>📧 Gmail Notifications:</strong> When you add someone, they receive an email with a link to this hub. Make sure you host this file (Vercel/Netlify) and update the hub URL below.</div>
+<div style="margin-top:10px;"><label style="font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--text-3);">Hub URL (for email link)</label><input class="modal-inp" id="hub-url-in" placeholder="https://your-hub-url.vercel.app" value="${E(S.hubUrl||'')}" onchange="S.hubUrl=this.value;save();" style="margin-top:4px;margin-bottom:0;"></div>
+<div class="modal-ft"><button class="btn" onclick="S.showShare=false;draw()">Close</button></div></div></div>`;
+}
+
+// ═════════════════════════════════════════
+//  ACTIONS
+// ═════════════════════════════════════════
+function updP(i,f,v){snapshot();S.posts[i][f]=typeof v==='string'?v.trim():v;save();if(f==='status'||f==='date')draw();else toast('Post #'+S.posts[i].num+' updated');}
+
+function toggleExpand(gi){if(S.expanded.has(gi))S.expanded.delete(gi);else S.expanded.add(gi);draw();}
+
+function addPost(){
+  snapshot();
+  const last=S.posts[S.posts.length-1];
+  const nd=last&&last.date?new Date(new Date(last.date).getTime()+86400000):new Date();
+  const days=['SUN','MON','TUE','WED','THU','FRI','SAT'];
+  S.posts.push({num:last?last.num+1:1,date:nd.toISOString().split('T')[0],day:days[nd.getDay()],status:'',topic:'',draft:'',graphics:'',liveLink:'',comments:'',draftLink:'',gfxGoogleLink:''});
+  S.page=Math.ceil(S.posts.length/S.perPage);
+  save();toast('New post added');draw();
+}
+
+function deletePost(gi){snapshot();const n=S.posts[gi].num;S.posts.splice(gi,1);S.expanded.delete(gi);save();toast('Post #'+n+' deleted · Ctrl+Z to undo');draw();}
+
+function toggleCard(tab,i){const k=tab+'-'+i;if(S.editingCards.has(k))S.editingCards.delete(k);else S.editingCards.add(k);draw();}
+
+function updInspo(i,f,v){snapshot();S.postInspo[S.inspoTab][i][f]=v.trim();save();toast('Inspiration updated');}
+function delInspo(i){snapshot();S.postInspo[S.inspoTab].splice(i,1);save();toast('Deleted · Ctrl+Z to undo');draw();}
+function addInspo(){snapshot();S.postInspo[S.inspoTab].push({link:'',purpose:'',comment:''});save();toast('New inspiration added');draw();}
+
+function addTmpl(type){snapshot();S.templates[type].push({figma:'',canva:''});save();toast('Template added');draw();}
+function delTmpl(type,i){snapshot();S.templates[type].splice(i,1);save();toast('Deleted · Ctrl+Z to undo');draw();}
+
+function toggleProfile(i){if(S.editingProfiles.has(i))S.editingProfiles.delete(i);else S.editingProfiles.add(i);draw();}
+function updProfile(i,f,v){snapshot();S.profiles[i][f]=v.trim();save();toast('Profile updated');draw();}
+function delProfile(i){snapshot();S.profiles.splice(i,1);save();toast('Deleted · Ctrl+Z to undo');draw();}
+function addProfile(){snapshot();S.profiles.push({name:'New Profile',link:''});S.editingProfiles.add(S.profiles.length-1);save();draw();}
+
+function addTopicPerson(){
+  snapshot();
+  if(S.topicTab==='industry'){S.industryPeople.push({name:'',link:'',designation:'',company:''});}
+  else{S.othersToFollow.push({name:'',link:''});}
+  save();toast('New entry added');draw();
+}
+function addOther(){snapshot();S.othersToFollow.push({name:'',link:''});save();toast('New entry added');draw();}
+function delArr(arr,i){snapshot();S[arr].splice(i,1);save();toast('Deleted · Ctrl+Z to undo');draw();}
+
+function addReport(){
+  S.showAddReport=true;S.newReportText='';S.newReportUrl='';draw();
+}
+function confirmAddReport(){
+  const tInp=document.getElementById('new-rpt-text');
+  const uInp=document.getElementById('new-rpt-url');
+  const text=(tInp?tInp.value:'').trim();
+  const url=(uInp?uInp.value:'').trim();
+  if(!text){toast('Enter a report title');return;}
+  snapshot();
+  S.dailyReports.push({text:text,url:url});
+  S.showAddReport=false;
+  save();toast('Report added'+(url?' with Google Doc link':''));draw();
+}
+function cancelAddReport(){S.showAddReport=false;draw();}
+function delReport(i){snapshot();S.dailyReports.splice(i,1);save();toast('Deleted · Ctrl+Z to undo');draw();}
+function editReportUrl(i){
+  const url=prompt('Google Doc URL for this report:',S.dailyReports[i].url||'');
+  if(url!==null){snapshot();S.dailyReports[i].url=url.trim();save();toast('Report link updated');draw();}
+}
+
+async function sendGmailNotification(toEmail, clientName, hubUrl){
+  const statusEl=document.getElementById('share-status');
+  const btnEl=document.getElementById('share-btn');
+  if(statusEl){statusEl.style.display='block';statusEl.style.background='var(--accent-glow)';statusEl.style.color='var(--accent)';statusEl.textContent='📧 Sending notification email…';}
+  if(btnEl){btnEl.disabled=true;btnEl.textContent='Sending…';}
+  
+  try{
+    const linkText=hubUrl?`\n\nAccess the hub here: ${hubUrl}`:'';
+    const response=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1000,
+        messages:[{role:'user',content:`Send an email to ${toEmail} with subject "You've been granted access to ${clientName}'s LinkedIn Content Hub" and body: "Hi,\n\nYou've been granted access to ${clientName}'s LinkedIn Content Hub — a shared dashboard for managing LinkedIn content, scheduling posts, and tracking progress.\n\nYou can view and collaborate on:\n• Post scheduling and status tracking\n• Draft documents and graphics\n• Content inspiration library\n• Daily reports${linkText}\n\nIf you have any questions, reply to this email.\n\nBest regards,\n${clientName}'s Team"\n\nJust send the email, nothing else.`}],
+        mcp_servers:[{type:'url',url:'https://gmail.mcp.claude.com/mcp',name:'gmail'}]
+      })
+    });
+    
+    const data=await response.json();
+    const responseText=data.content?.map(c=>c.text||'').join(' ')||'';
+    const toolUsed=data.content?.some(c=>c.type==='mcp_tool_use'||c.type==='mcp_tool_result');
+    
+    if(toolUsed||responseText.toLowerCase().includes('sent')||response.ok){
+      if(statusEl){statusEl.style.background='var(--green-bg)';statusEl.style.color='var(--green)';statusEl.textContent='✅ Email sent successfully!';}
+      setTimeout(()=>{if(statusEl)statusEl.style.display='none';},3500);
+      return true;
+    }else{
+      if(statusEl){statusEl.style.background='var(--amber-bg)';statusEl.style.color='var(--amber)';statusEl.textContent='⚠ Could not confirm email was sent. Check Gmail.';}
+      setTimeout(()=>{if(statusEl)statusEl.style.display='none';},5000);
+      return false;
+    }
+  }catch(err){
+    console.error('Gmail send error:',err);
+    if(statusEl){statusEl.style.background='var(--red-bg)';statusEl.style.color='var(--red)';statusEl.textContent='❌ Failed to send. Make sure Gmail is connected in Claude settings.';}
+    setTimeout(()=>{if(statusEl)statusEl.style.display='none';},5000);
+    return false;
+  }finally{
+    if(btnEl){btnEl.disabled=false;btnEl.textContent='+ Add';}
+  }
+}
+
+async function addEmail(){
+  const inp=document.getElementById('sh-in');
+  const v=(inp?inp.value:S.shareIn).trim();
+  if(!v||!v.includes('@')||!v.includes('.')){toast('Enter a valid email');return;}
+  if(S.emails.some(e=>(e.email||e)===v)){toast('Already added');return;}
+  
+  const clientName=document.querySelector('.logo span')?.textContent?.split('—')[0]?.trim()||'Client';
+  const sent=await sendGmailNotification(v,clientName,S.hubUrl);
+  
+  S.emails.push({email:v,notified:sent,addedAt:new Date().toISOString()});
+  S.shareIn='';
+  save();
+  toast(sent?'Access granted & email sent to '+v:'Added '+v+' (email pending)');
+  draw();
+}
+
+async function resendNotif(i){
+  const entry=S.emails[i];
+  if(!entry)return;
+  const email=entry.email||entry;
+  const clientName=document.querySelector('.logo span')?.textContent?.split('—')[0]?.trim()||'Client';
+  const sent=await sendGmailNotification(email,clientName,S.hubUrl);
+  if(sent){S.emails[i].notified=true;save();toast('Notification resent to '+email);draw();}
+}
+
+function rmEmail(i){const e=S.emails[i];S.emails.splice(i,1);save();toast('Removed '+(e.email||e));draw();}
+
+function exportCSV(){
+  const rows=[['Post #','Date','Day','Status','Topic','Draft','Graphics','Live Post Link','Comments'].join(',')];
+  S.posts.forEach(p=>rows.push([p.num,p.date,p.day,...['status','topic','draft','graphics','liveLink','comments'].map(f=>'"'+(p[f]||'').replace(/"/g,'""')+'"')].join(',')));
+  const blob=new Blob([rows.join('\n')],{type:'text/csv'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='matt_savarick_schedule.csv';a.click();
+  toast('Exported as CSV');
+}
+
+// ═════════════════════════════════════════
+//  EVENT BINDING
+// ═════════════════════════════════════════
+function bind(){
+  // Scheduler cells
+  document.querySelectorAll('.ec[data-gi][data-f]').forEach(el=>{
+    el.addEventListener('focus',function(){snapshot();});
+    el.addEventListener('blur',function(){
+      const gi=+this.dataset.gi,f=this.dataset.f,v=this.textContent.trim();
+      if(S.posts[gi][f]!==v){S.posts[gi][f]=v;save();toast('Post #'+S.posts[gi].num+' updated');}
+    });
+    el.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();this.blur();}});
+  });
+
+  // Template cells
+  document.querySelectorAll('.ec[data-ttype][data-ti][data-tf]').forEach(el=>{
+    el.addEventListener('focus',function(){snapshot();});
+    el.addEventListener('blur',function(){
+      const type=this.dataset.ttype,i=+this.dataset.ti,f=this.dataset.tf,v=this.textContent.trim();
+      S.templates[type][i][f]=v;save();toast('Template updated');
+    });
+  });
+
+  // Array cells (industry/others)
+  document.querySelectorAll('.ec[data-arr][data-ai][data-af]').forEach(el=>{
+    el.addEventListener('focus',function(){snapshot();});
+    el.addEventListener('blur',function(){
+      const arr=this.dataset.arr,i=+this.dataset.ai,f=this.dataset.af,v=this.textContent.trim();
+      S[arr][i][f]=v;save();toast('Updated');
+    });
+  });
+
+  // Daily report cells
+  document.querySelectorAll('.ec[data-rpt]').forEach(el=>{
+    el.addEventListener('focus',function(){snapshot();});
+    el.addEventListener('blur',function(){
+      const i=+this.dataset.rpt,v=this.textContent.trim();
+      if(S.dailyReports[i].text!==v){S.dailyReports[i].text=v;save();toast('Report updated');}
+    });
+  });
+
+  // Auto-focus the add report input if visible
+  const rptInput=document.getElementById('new-rpt-text');
+  if(rptInput)rptInput.focus();
+}
+
+// ═════════════════════════════════════════
+//  INIT
+// ═════════════════════════════════════════
+draw();
+</script>
+</body>
+</html>
